@@ -1,5 +1,14 @@
-import type { ReactNode } from "react";
+﻿import type { Metadata } from "next";
+import "./globals.css";
 
-export default function RootLayout({ children }: { children: ReactNode }) {
-  return children;
+export const metadata: Metadata = {
+  title: "Portfolio",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
 }
