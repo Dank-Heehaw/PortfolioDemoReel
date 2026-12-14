@@ -1,0 +1,39 @@
+{
+  "name": "portfolio-site",
+  "version": "0.1.0",
+  "private": true,
+  "author": "Abdul Waheed Khan Sowdagar",
+  "license": "UNLICENSED",
+  "description": "Portfolio Site",
+  "homepage": "https://github.com/Dank-Heehaw/PortfolioDemoReel#readme",
+  "bugs": {
+    "url": "https://github.com/Dank-Heehaw/PortfolioDemoReel/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dank-Heehaw/PortfolioDemoReel.git"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "scss": "^0.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "babel-plugin-react-compiler": "1.0.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "typescript": "^5"
+  }
+}
+
+
