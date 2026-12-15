@@ -1,0 +1,65 @@
+.hero {
+  position: sticky;
+  z-index: 0;
+  top: 0;
+  display: flex;
+  min-height: 100svh;
+  align-items: center;
+  overflow: hidden;
+  color: var(--color-white);
+  background:
+    radial-gradient(ellipse at 75% 45%, rgba(255, 94, 0, 0.15), transparent 38%),
+    var(--color-black);
+}
+
+.heroInner {
+  padding-block: 8rem 4rem;
+  filter: blur(var(--hero-content-blur, 0px));
+}
+
+.eyebrow {
+  margin-bottom: 1.5rem;
+  color: var(--color-orange);
+  font-size: var(--font-size-small-label);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.hero h1 {
+  max-width: 12ch;
+  font-family: var(--font-display);
+  font-size: clamp(3.5rem, 10vw, 9rem);
+  font-weight: 700;
+  letter-spacing: -0.07em;
+  line-height: 0.92;
+}
+
+.intro {
+  max-width: 34rem;
+  margin-top: 2rem;
+  color: var(--color-slate);
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.5;
+}
+
+.scrollCue {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 4rem;
+  color: var(--color-white);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.scrollCue i {
+  color: var(--color-orange);
+  font-size: 1rem;
+}
+
+@media (max-width: 560px) {
+  .hero h1 {
+    font-size: clamp(3rem, 16vw, 5rem);
+  }
+}

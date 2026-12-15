@@ -1,0 +1,308 @@
+.siteFooter {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  width: 100%;
+  grid-template-rows: minmax(0, 1fr) clamp(12rem, 27.5svh, 20rem);
+  color: var(--color-black);
+}
+
+.footerMain {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding-block: clamp(2.5rem, 5svh, 4rem) 1rem;
+  background: #f2f2f2;
+}
+
+.footerInner {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.footerGrid {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.9fr) minmax(12rem, 1.4fr) minmax(25rem, 2.5fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  align-items: start;
+  align-content: center;
+  flex: 1;
+}
+
+.location {
+  font-size: 0.875rem;
+  font-style: normal;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+}
+
+.contactDetails {
+  display: grid;
+  justify-items: start;
+  gap: 1.5rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+}
+
+.socialLinks {
+  display: grid;
+  justify-items: start;
+
+  a,
+  span {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  a:hover,
+  a:focus-visible {
+    color: var(--color-orange);
+  }
+}
+
+.emailAddress {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-orange);
+  }
+}
+
+.collaboration {
+  h2 {
+    margin-bottom: 0.65rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.65rem, 2.5vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+  }
+
+  > p {
+    margin-bottom: 1.2rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.emailButton,
+.resumeButton {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-concreate);
+  border-radius: 999px;
+  color: var(--color-Grey12);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 3px;
+    color: var(--color-slate);
+  }
+}
+
+.emailButton {
+  flex: 1;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  color: var(--color-concreate);
+
+  i {
+    color: var(--color-concreate);
+    font-size: 1rem;
+  }
+
+  &:hover {
+    border-color: var(--color-orange);
+    background: var(--color-orange);
+  }
+}
+
+.resumeButton {
+  min-width: 8.875rem;
+  padding: 0.5rem 1.25rem;
+  border-color: var(--color-orange);
+  background: var(--color-orange);
+
+  &:hover {
+    border-color: var(--color-black);
+    background: var(--color-black);
+    color: var(--color-white);
+  }
+}
+
+.legal {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: auto;
+  padding-top: 3rem;
+  font-size: 0.65rem;
+}
+
+.nextPage {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: 2.5rem 1.5rem;
+  background: var(--color-orange);
+}
+
+.nextPageTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+}
+
+.scrollPrompt,
+.nextPageMeta,
+.nextPageLink {
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.pageLabel {
+  margin-top: 1.4rem;
+  font-size: 2.25rem;
+  line-height: 1;
+}
+
+.nextPageLink {
+  display: inline-flex;
+  min-width: 13.75rem;
+  align-items: center;
+  gap: 0.8rem;
+  color: inherit;
+  text-decoration: none;
+
+  i {
+    font-size: 1rem;
+    transition: transform 0.2s ease;
+  }
+
+  &:hover i {
+    transform: translateX(0.25rem);
+  }
+}
+
+.nextPageRule {
+  height: 1px;
+  flex: 1;
+  background: currentColor;
+  opacity: 0.6;
+}
+
+.nextPageMeta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+@media (max-width: 900px) {
+  .footerMain {
+    padding-block: 2rem 1rem;
+  }
+
+  .footerGrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    row-gap: 3rem;
+  }
+
+  .collaboration {
+    grid-column: 1 / -1;
+  }
+
+  .legal {
+    padding-top: 5rem;
+  }
+
+  .nextPage {
+    padding-block: 2rem 1.25rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .footerGrid {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 1rem;
+  }
+
+  .contactDetails {
+    justify-self: end;
+  }
+
+  .collaboration {
+    grid-column: 1 / -1;
+  }
+
+  .collaboration h2 {
+    font-size: 1.75rem;
+  }
+
+  .actions {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .emailButton,
+  .resumeButton {
+    width: 100%;
+  }
+
+  .legal {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .nextPage {
+    padding-block: 2rem 1.25rem;
+  }
+
+  .nextPageLink {
+    min-width: auto;
+    gap: 0.45rem;
+  }
+
+  @media (max-height: 560px) and (min-width: 901px) {
+    .siteFooter {
+      grid-template-rows: minmax(0, 1fr) 12rem;
+    }
+  }
+
+  .nextPageMeta {
+    font-size: 0.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .socialLinks a,
+  .emailButton,
+  .resumeButton,
+  .nextPageLink i {
+    transition: none;
+  }
+}

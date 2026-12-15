@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import "remixicon/fonts/remixicon.css";
+import "./globals.scss";
+import SiteHeader from "../components/siteHeader/siteHeader";
+import SiteFooter from "../components/siteFooter/siteFooter";
 
 
 export const metadata: Metadata = {
@@ -10,7 +13,16 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <head>
+        <link rel="stylesheet" href="https://use.typekit.net/sqk3heu.css" />
+      </head>
+      <body>
+        <div className="sitePage">
+          <SiteHeader />
+          {children}
+          <SiteFooter />
+        </div>
+      </body>
     </html>
   );
 }
