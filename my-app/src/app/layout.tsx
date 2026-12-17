@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import "remixicon/fonts/remixicon.css";
 import "./globals.scss";
 import SiteHeader from "../components/siteHeader/siteHeader";
 import SiteFooter from "../components/siteFooter/siteFooter";
+import SiteMotion from "../components/loader/siteMotion";
+import PageTransition from "../components/navElement/pageTransition";
 
 
 export const metadata: Metadata = {
@@ -12,16 +15,23 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="stylesheet" href="https://use.typekit.net/sqk3heu.css" />
       </head>
-      <body>
-        <div className="sitePage">
-          <SiteHeader />
-          {children}
-          <SiteFooter />
-        </div>
+      <body suppressHydrationWarning>
+        <Script id="portfolio-intro-state" strategy="beforeInteractive">
+          {`try{if(sessionStorage.getItem("portfolio-intro")==="1"){document.documentElement.classList.add("intro-done")}else{document.documentElement.classList.add("intro-start")}}catch(e){}`}
+        </Script>
+        <SiteMotion>
+          <div className="sitePage" data-site-page>
+            <SiteHeader />
+            <PageTransition>
+              {children}
+              <SiteFooter />
+            </PageTransition>
+          </div>
+        </SiteMotion>
       </body>
     </html>
   );

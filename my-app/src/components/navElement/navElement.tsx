@@ -1,227 +1,351 @@
 "use client";
 
 /**
- * Fullscreen menu — markup + motion timing from origin/main
- * (Dank-Heehaw/PortfolioDemoReel SiteMenu + bindSiteNav).
+ * Fullscreen Menu overlay.
+ *
+ * SiteHeader toggles `open`. When open is true we slide the panel up with GSAP.
+ * Links come from `src/lib/navLinks.ts` — edit that array to change the menu.
  */
 
 import { usePathname, useRouter } from "next/navigation";
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
-import { MenuIcon } from "@/components/MenuIcons";
-import { MENU, menuCurrentFor, routeIdFromPath, type MenuItem } from "@/lib/routes";
+import {
+  NAV_LINKS,
+  menuCurrentFor,
+  normalizePath,
+  routeIdFromPath,
+  type NavLink,
+} from "@/lib/navLinks";
+import {
+  MENU_REVEAL_DELAY,
+  NAV_FOLLOW_EVENT,
+  pathFromHref,
+  playSelectionClose,
+  setRevealDelay,
+  type NavFollowDetail,
+} from "./navMotion";
 import "./navMenu.scss";
-
-function MenuRowInner({
-  align,
-  label,
-  meta,
-  icon,
-}: {
-  align: "left" | "right";
-  label: string;
-  meta: string;
-  icon?: string;
-}) {
-  const copy = (
-    <span className="nav-menu__label-wrap">
-      <span className="nav-menu__label reveal-line">
-        <span className="nav-menu__label-inner reveal-line__inner">{label}</span>
-      </span>
-      <span className="nav-menu__meta reveal-line">
-        <span className="reveal-line__inner">/ {meta}</span>
-      </span>
-    </span>
-  );
-  const glyph = icon ? (
-    <span className="nav-menu__icon-slot">
-      <MenuIcon name={icon} />
-    </span>
-  ) : null;
-  const inner =
-    align === "left" ? (
-      <>
-        {copy}
-        {glyph}
-      </>
-    ) : (
-      <>
-        {glyph}
-        {copy}
-      </>
-    );
-
-  return <span className="nav-menu__row-inner">{inner}</span>;
-}
-
-function MenuRow({
-  item,
-  current,
-  onNavigate,
-}: {
-  item: MenuItem;
-  current: string;
-  onNavigate: (href: string) => void;
-}) {
-  const active = item.id === current;
-  const alignClass = item.align === "left" ? "nav-menu__row--left" : "nav-menu__row--right";
-  const href = item.id === "contact" ? "#footer" : item.path;
-
-  return (
-    <a
-      className={`nav-menu__row ${alignClass}`}
-      href={href}
-      data-nav
-      data-menu-close
-      {...(active ? { "aria-current": "page" as const } : {})}
-      onClick={(event) => {
-        event.preventDefault();
-        onNavigate(href);
-      }}
-    >
-      <MenuRowInner align={item.align} label={item.label} meta={item.meta} icon={item.icon} />
-    </a>
-  );
-}
 
 type NavElementProps = {
   open: boolean;
   onClose: () => void;
 };
 
+/** One menu row: icon + label + short meta line. */
+function MenuRow({
+  item,
+  isCurrent,
+  onNavigate,
+  onPrefetch,
+}: {
+  item: NavLink;
+  isCurrent: boolean;
+  onNavigate: (href: string, row: HTMLElement | null) => void;
+  onPrefetch: (href: string) => void;
+}) {
+  // Contact scrolls to the footer for now (no /contact page yet).
+  const href = item.id === "contact" ? "#footer" : item.path;
+  const sideClass =
+    item.align === "left" ? "nav-menu__row--left" : "nav-menu__row--right";
+
+  const labelBlock = (
+    <span className="nav-menu__label-wrap">
+      {/* reveal-line wrappers let GSAP slide the text up on open */}
+      <span className="nav-menu__label reveal-line">
+        <span className="nav-menu__label-inner reveal-line__inner">{item.label}</span>
+      </span>
+      <span className="nav-menu__meta reveal-line">
+        <span className="reveal-line__inner">/ {item.meta}</span>
+      </span>
+    </span>
+  );
+
+  const iconBlock = (
+    <span className="nav-menu__icon-slot">
+      <i className={`nav-menu__icon ${item.icon}`} aria-hidden="true" />
+    </span>
+  );
+
+  return (
+    <a
+      className={`nav-menu__row ${sideClass}`}
+      href={href}
+      aria-current={isCurrent ? "page" : undefined}
+      onPointerEnter={() => onPrefetch(href)}
+      onFocus={() => onPrefetch(href)}
+      onClick={(event) => {
+        event.preventDefault();
+        onNavigate(href, event.currentTarget);
+      }}
+    >
+      <span className="nav-menu__row-inner">
+        {/* Right-aligned rows put the icon on the left; left-aligned put it on the right */}
+        {item.align === "right" ? (
+          <>
+            {iconBlock}
+            {labelBlock}
+          </>
+        ) : (
+          <>
+            {labelBlock}
+            {iconBlock}
+          </>
+        )}
+      </span>
+    </a>
+  );
+}
+
 export default function NavElement({ open, onClose }: NavElementProps) {
   const pathname = usePathname();
   const router = useRouter();
-  const current = menuCurrentFor(routeIdFromPath(pathname));
   const menuRef = useRef<HTMLDivElement>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
-  const openRef = useRef(false);
+  const closeOriginRef = useRef<HTMLElement | null>(null);
+  const pendingNavRef = useRef<{ href: string; row: HTMLElement | null } | null>(null);
+  const onCloseRef = useRef(onClose);
 
-  const handleNavigate = (href: string) => {
-    onClose();
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  // Which link should show as the current page (orange label).
+  const currentId = menuCurrentFor(routeIdFromPath(pathname));
+
+  function beginSelectionClose(row: HTMLElement | null) {
+    closeOriginRef.current = row;
+    onCloseRef.current();
+  }
+
+  function handleNavigate(href: string, row: HTMLElement | null) {
     if (href.startsWith("#")) {
+      beginSelectionClose(row);
       document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
       return;
     }
-    router.push(href);
-  };
 
+    const nextPath = pathFromHref(href);
+    const samePage = normalizePath(pathname) === nextPath;
+    if (samePage) {
+      beginSelectionClose(row);
+      return;
+    }
+
+    setRevealDelay(MENU_REVEAL_DELAY);
+    pendingNavRef.current = { href, row };
+    router.push(href);
+  }
+
+  // Route swaps stay covered until the next page is mounted, then the
+  // chosen row plays the selection exit.
+  useLayoutEffect(() => {
+    const pending = pendingNavRef.current;
+    if (!pending) return;
+    if (pathFromHref(pending.href) !== normalizePath(pathname)) return;
+
+    pendingNavRef.current = null;
+    if (!open) return;
+    beginSelectionClose(pending.row);
+  }, [pathname, open]);
+
+  const handleNavigateRef = useRef(handleNavigate);
+
+  useEffect(() => {
+    handleNavigateRef.current = handleNavigate;
+  });
+
+  useEffect(() => {
+    const onFollow = (event: Event) => {
+      const detail = (event as CustomEvent<NavFollowDetail>).detail;
+      if (!detail?.href) return;
+      handleNavigateRef.current(detail.href, detail.origin);
+    };
+
+    window.addEventListener(NAV_FOLLOW_EVENT, onFollow);
+    return () => window.removeEventListener(NAV_FOLLOW_EVENT, onFollow);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      pendingNavRef.current = null;
+      closeOriginRef.current = null;
+      onCloseRef.current();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  // Run open / close animations whenever `open` changes.
   useLayoutEffect(() => {
     const menu = menuRef.current;
     const backdrop = document.querySelector<HTMLElement>("[data-nav-backdrop]");
     const header = document.querySelector<HTMLElement>("header");
     if (!menu || !backdrop) return;
 
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
     const rows = gsap.utils.toArray<HTMLElement>(".nav-menu__row", menu);
-    const icons = gsap.utils.toArray<HTMLElement>(".nav-menu__row .nav-menu__icon", menu);
-    const lineInners = gsap.utils.toArray<HTMLElement>(
-      ".nav-menu__row .reveal-line__inner",
+    const icons = gsap.utils.toArray<HTMLElement>(".nav-menu__icon", menu);
+    const textLines = gsap.utils.toArray<HTMLElement>(
+      ".reveal-line__inner",
       menu,
     );
 
-    const panelDuration = 0.85;
-    const panelEase = "power4.inOut";
-    const textDuration = 0.85;
-    const textEase = "power4.out";
-    const textStart = 0.48;
-    const rowStagger = 0.1;
-    const lineStagger = 0.08;
-
-    const setNavHeight = () => {
+    // Keep the menu panel tucked under the header bar.
+    const syncNavHeight = () => {
       const height = header?.offsetHeight || 72;
       document.documentElement.style.setProperty("--nav-height", `${height}px`);
     };
-    setNavHeight();
-    window.addEventListener("resize", setNavHeight);
+    syncNavHeight();
+    window.addEventListener("resize", syncNavHeight);
 
-    const killTimeline = () => {
+    function stopAnimation() {
       timelineRef.current?.kill();
       timelineRef.current = null;
-      gsap.killTweensOf([menu, backdrop, ...rows, ...icons, ...lineInners]);
-    };
+      gsap.killTweensOf([menu, backdrop, ...rows, ...icons, ...textLines]);
+    }
 
-    const resetClosedVisuals = () => {
-      if (reduce) return;
-      gsap.set(lineInners, { yPercent: 110 });
+    // Closed resting state: panel below the screen, backdrop above, text hidden.
+    function setClosedPose() {
+      if (prefersReducedMotion) return;
+      gsap.set(textLines, { yPercent: 110 });
       gsap.set(icons, { scale: 0.6, y: -12, autoAlpha: 0 });
       gsap.set(backdrop, { yPercent: -100 });
       gsap.set(menu, { yPercent: 100 });
-    };
+    }
 
-    if (!openRef.current && !open) {
-      resetClosedVisuals();
-      menu.hidden = true;
+    stopAnimation();
+    document.body.classList.toggle("is-menu-open", open);
+
+    const origin = closeOriginRef.current;
+    closeOriginRef.current = null;
+
+    // Link choice: grow the selected row, collapse the others, then slide the panel away.
+    if (!open && origin && menu.contains(origin)) {
+      document.body.classList.add("is-menu-open");
+      menu.hidden = false;
+
+      if (prefersReducedMotion) {
+        gsap.set(backdrop, { yPercent: -100 });
+        gsap.set(menu, { yPercent: 100 });
+        menu.hidden = true;
+        document.body.classList.remove("is-menu-open");
+        return () => {
+          window.removeEventListener("resize", syncNavHeight);
+          document.body.classList.remove("is-menu-open");
+        };
+      }
+
+      let active = true;
+      const ctx = gsap.context(() => {
+        timelineRef.current = playSelectionClose(menu, backdrop, origin, () => {
+          if (!active) return;
+          origin.classList.remove("is-selecting");
+          gsap.set(rows, {
+            clearProps:
+              "flexGrow,flexBasis,flexShrink,minHeight,maxHeight,height,y,yPercent,autoAlpha,opacity,visibility,scale",
+          });
+          menu.hidden = true;
+          setClosedPose();
+          document.body.classList.remove("is-menu-open");
+          timelineRef.current = null;
+        });
+      }, menu);
+
       return () => {
-        window.removeEventListener("resize", setNavHeight);
-        killTimeline();
+        active = false;
+        window.removeEventListener("resize", syncNavHeight);
+        rows.forEach((row) => row.classList.remove("is-selecting"));
+        ctx.revert();
+        stopAnimation();
+        document.body.classList.remove("is-menu-open");
       };
     }
 
-    killTimeline();
-    openRef.current = open;
-    document.body.classList.toggle("is-menu-open", open);
+    // First paint while still closed — just park everything off-screen.
+    if (!open && menu.hidden) {
+      setClosedPose();
+      return () => {
+        window.removeEventListener("resize", syncNavHeight);
+        stopAnimation();
+      };
+    }
 
     if (open) {
       menu.hidden = false;
+      rows.forEach((row) => row.classList.remove("is-selecting"));
+      gsap.set(rows, {
+        clearProps:
+          "flexGrow,flexBasis,flexShrink,minHeight,maxHeight,height,autoAlpha,opacity,visibility",
+      });
 
-      if (reduce) {
-        gsap.set(backdrop, { yPercent: 0 });
-        gsap.set(menu, { yPercent: 0 });
+      if (prefersReducedMotion) {
+        gsap.set([menu, backdrop], { yPercent: 0 });
+        gsap.set(textLines, { yPercent: 0 });
         gsap.set(icons, { autoAlpha: 1, scale: 1, y: 0 });
-        gsap.set(lineInners, { yPercent: 0 });
       } else {
-        resetClosedVisuals();
+        setClosedPose();
+
         const tl = gsap.timeline({
-          defaults: { ease: "power3.out" },
           onComplete: () => {
             timelineRef.current = null;
           },
         });
         timelineRef.current = tl;
 
-        tl.to(backdrop, { yPercent: 0, duration: panelDuration, ease: panelEase }, 0).to(
-          menu,
-          { yPercent: 0, duration: panelDuration, ease: panelEase },
-          0,
-        );
+        // 1) Black panel + header backdrop slide into place together.
+        tl.to(backdrop, { yPercent: 0, duration: 0.85, ease: "power4.inOut" }, 0);
+        tl.to(menu, { yPercent: 0, duration: 0.85, ease: "power4.inOut" }, 0);
 
+        // 2) Each row's text and icon reveal with a stagger.
         rows.forEach((row, index) => {
-          const rowText = gsap.utils.toArray<HTMLElement>(".reveal-line__inner", row);
+          const rowText = gsap.utils.toArray<HTMLElement>(
+            ".reveal-line__inner",
+            row,
+          );
           const rowIcon = row.querySelector<HTMLElement>(".nav-menu__icon");
-          const start = textStart + index * rowStagger;
+          const at = 0.48 + index * 0.1;
 
           tl.to(
             rowText,
-            { yPercent: 0, duration: textDuration, stagger: lineStagger, ease: textEase },
-            start,
+            { yPercent: 0, duration: 0.85, stagger: 0.08, ease: "power4.out" },
+            at,
           );
 
           if (rowIcon) {
             tl.to(
               rowIcon,
-              { autoAlpha: 1, scale: 1, y: 0, duration: 0.55, ease: "back.out(1.4)" },
-              start + 0.12,
+              {
+                autoAlpha: 1,
+                scale: 1,
+                y: 0,
+                duration: 0.55,
+                ease: "back.out(1.4)",
+              },
+              at + 0.12,
             );
           }
         });
       }
     } else {
+      // Closing: reverse the reveals, then slide the panel away.
       const finishClose = () => {
         menu.hidden = true;
-        resetClosedVisuals();
+        setClosedPose();
         timelineRef.current = null;
       };
 
-      if (reduce) {
+      if (prefersReducedMotion) {
         gsap.set(backdrop, { yPercent: -100 });
         gsap.set(menu, { yPercent: 100 });
         finishClose();
       } else {
-        const tl = gsap.timeline({
-          defaults: { ease: "power3.inOut" },
-          onComplete: finishClose,
-        });
+        const tl = gsap.timeline({ onComplete: finishClose });
         timelineRef.current = tl;
 
         [...rows].reverse().forEach((row, index) => {
@@ -229,30 +353,44 @@ export default function NavElement({ open, onClose }: NavElementProps) {
             .toArray<HTMLElement>(".reveal-line__inner", row)
             .reverse();
           const rowIcon = row.querySelector<HTMLElement>(".nav-menu__icon");
-          const start = index * 0.08;
+          const at = index * 0.08;
 
           tl.to(
             rowText,
-            { yPercent: 110, duration: textDuration, stagger: lineStagger, ease: "power4.in" },
-            start,
+            {
+              yPercent: 110,
+              duration: 0.85,
+              stagger: 0.08,
+              ease: "power4.in",
+            },
+            at,
           );
 
           if (rowIcon) {
-            tl.to(rowIcon, { autoAlpha: 0, scale: 0.6, y: -12, duration: 0.45 }, start);
+            tl.to(
+              rowIcon,
+              { autoAlpha: 0, scale: 0.6, y: -12, duration: 0.45 },
+              at,
+            );
           }
         });
 
-        tl.to(backdrop, { yPercent: -100, duration: panelDuration, ease: panelEase }, 0.2).to(
+        tl.to(
+          backdrop,
+          { yPercent: -100, duration: 0.85, ease: "power4.inOut" },
+          0.2,
+        );
+        tl.to(
           menu,
-          { yPercent: 100, duration: panelDuration, ease: panelEase },
+          { yPercent: 100, duration: 0.85, ease: "power4.inOut" },
           0.2,
         );
       }
     }
 
     return () => {
-      window.removeEventListener("resize", setNavHeight);
-      killTimeline();
+      window.removeEventListener("resize", syncNavHeight);
+      stopAnimation();
       document.body.classList.remove("is-menu-open");
     };
   }, [open]);
@@ -262,13 +400,19 @@ export default function NavElement({ open, onClose }: NavElementProps) {
       ref={menuRef}
       className="nav-menu"
       id="site-menu"
-      data-menu
-      data-menu-panel="primary"
       hidden
     >
-      <nav className="nav-menu__rows" aria-label="Primary" data-menu-primary>
-        {MENU.map((item) => (
-          <MenuRow key={item.id} item={item} current={current} onNavigate={handleNavigate} />
+      <nav className="nav-menu__rows" aria-label="Primary">
+        {NAV_LINKS.map((item) => (
+          <MenuRow
+            key={item.id}
+            item={item}
+            isCurrent={item.id === currentId}
+            onNavigate={handleNavigate}
+            onPrefetch={(href) => {
+              if (href.startsWith("/")) router.prefetch(href);
+            }}
+          />
         ))}
       </nav>
     </div>
