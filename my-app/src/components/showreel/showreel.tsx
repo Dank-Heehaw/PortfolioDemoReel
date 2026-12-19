@@ -5,26 +5,90 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import styles from "./showreel.module.scss";
 
-const REEL_SRC = "/assets/reel.mp4";
+const REEL_ID = "Ixg0IMhHfHA";
+const REEL_EMBED = `https://www.youtube-nocookie.com/embed/${REEL_ID}?enablejsapi=1&autoplay=1&mute=1&loop=1&playlist=${REEL_ID}&controls=0&modestbranding=1&playsinline=1&rel=0`;
+
+type YouTubePlayer = {
+  playVideo: () => void;
+  pauseVideo: () => void;
+  mute: () => void;
+  unMute: () => void;
+  destroy: () => void;
+};
+
+type YouTubeNamespace = {
+  Player: new (
+    element: HTMLIFrameElement,
+    options: {
+      events?: {
+        onReady?: (event: { target: YouTubePlayer }) => void;
+      };
+    },
+  ) => YouTubePlayer;
+};
+
+declare global {
+  interface Window {
+    YT?: YouTubeNamespace;
+    onYouTubeIframeAPIReady?: () => void;
+  }
+}
+
+function loadYouTubeApi() {
+  return new Promise<YouTubeNamespace>((resolve) => {
+    if (window.YT?.Player) {
+      resolve(window.YT);
+      return;
+    }
+
+    const previous = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      previous?.();
+      if (window.YT) resolve(window.YT);
+    };
+
+    if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
+      const script = document.createElement("script");
+      script.src = "https://www.youtube.com/iframe_api";
+      script.async = true;
+      document.body.appendChild(script);
+    }
+  });
+}
 
 export default function Showreel() {
   const sectionRef = useRef<HTMLElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const playerRef = useRef<YouTubePlayer | null>(null);
   const copyRef = useRef<HTMLDivElement>(null);
-  const [hasVideo, setHasVideo] = useState(true);
   const [playing, setPlaying] = useState(true);
   const [muted, setMuted] = useState(true);
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
+    const iframe = iframeRef.current;
+    if (!iframe) return;
 
-    const onError = () => setHasVideo(false);
-    video.addEventListener("error", onError);
-    video.load();
-    return () => video.removeEventListener("error", onError);
+    let cancelled = false;
+    iframe.src = `${REEL_EMBED}&origin=${encodeURIComponent(window.location.origin)}`;
+    loadYouTubeApi().then((YT) => {
+      if (cancelled || !iframeRef.current) return;
+      playerRef.current = new YT.Player(iframeRef.current, {
+        events: {
+          onReady: (event) => {
+            event.target.mute();
+            event.target.playVideo();
+          },
+        },
+      });
+    });
+
+    return () => {
+      cancelled = true;
+      playerRef.current?.destroy();
+      playerRef.current = null;
+    };
   }, []);
 
   useEffect(() => {
@@ -90,23 +154,28 @@ export default function Showreel() {
     return () => ctx.revert();
   }, []);
 
-  const togglePlayback = async () => {
-    const video = videoRef.current;
-    if (!video || !hasVideo) return;
-    if (video.paused) {
-      await video.play();
-      setPlaying(true);
-    } else {
-      video.pause();
+  const togglePlayback = () => {
+    const player = playerRef.current;
+    if (!player) return;
+    if (playing) {
+      player.pauseVideo();
       setPlaying(false);
+    } else {
+      player.playVideo();
+      setPlaying(true);
     }
   };
 
   const toggleMute = () => {
-    const video = videoRef.current;
-    if (!video || !hasVideo) return;
-    video.muted = !video.muted;
-    setMuted(video.muted);
+    const player = playerRef.current;
+    if (!player) return;
+    if (muted) {
+      player.unMute();
+      setMuted(false);
+    } else {
+      player.mute();
+      setMuted(true);
+    }
   };
 
   return (
@@ -127,30 +196,20 @@ export default function Showreel() {
 
       <div className={styles.stage} ref={stageRef}>
         <div className={styles.frame} ref={frameRef}>
-          {hasVideo ? (
-            <video
-              ref={videoRef}
-              className={styles.video}
-              src={REEL_SRC}
-              muted={muted}
-              autoPlay
-              loop
-              playsInline
-              preload="metadata"
-              aria-label="Portfolio showreel"
-            />
-          ) : (
-            <div className={styles.fallback} role="img" aria-label="Showreel placeholder">
-              <span>Reel</span>
-              <small>Add /assets/reel.mp4</small>
-            </div>
-          )}
+          <iframe
+            ref={iframeRef}
+            className={styles.video}
+            src={REEL_EMBED}
+            title="Portfolio showreel"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          />
 
           <div className={styles.controls}>
             <button type="button" onClick={togglePlayback} aria-pressed={playing}>
               {playing ? "Pause" : "Play"}
             </button>
-            <button type="button" onClick={toggleMute} aria-pressed={!muted} disabled={!hasVideo}>
+            <button type="button" onClick={toggleMute} aria-pressed={!muted}>
               {muted ? "Unmute" : "Mute"}
             </button>
           </div>
