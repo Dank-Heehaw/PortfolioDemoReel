@@ -1,0 +1,132 @@
+.reel {
+  position: relative;
+  z-index: 1;
+  padding: clamp(4.5rem, 10vh, 7rem) 0 clamp(3rem, 8vh, 5rem);
+  background: #ffffff;
+  color: #111111;
+}
+
+.copy {
+  width: min(calc(100% - var(--page-gutter) * 2), var(--page-max-width));
+  margin: 0 auto clamp(2.5rem, 6vh, 4rem);
+}
+
+.kicker {
+  margin-bottom: 0.85rem;
+  color: var(--color-orange);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.28em 0.38em;
+  max-width: 14ch;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 7vw, 5.4rem);
+  font-weight: var(--font-weight-display);
+  letter-spacing: -0.05em;
+  line-height: 0.94;
+}
+
+.wordMask {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.wordMask span {
+  display: inline-block;
+}
+
+.lead {
+  max-width: 28rem;
+  margin-top: 1.25rem;
+  color: rgba(17, 17, 17, 0.68);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.stage {
+  display: grid;
+  min-height: 100svh;
+  place-items: center;
+  padding: clamp(30px, 4vw, 50px) max(5vw, 40px);
+}
+
+.frame {
+  position: relative;
+  width: min(58vw, 34rem);
+  height: min(34vw, 19.2rem);
+  overflow: hidden;
+  border-radius: 18px;
+  background: #111111;
+  box-shadow: 0 24px 60px rgba(17, 17, 17, 0.12);
+}
+
+.frameExpanded {
+  width: calc(100vw - 2 * max(5vw, 40px));
+  height: calc(100svh - 2 * clamp(30px, 4vw, 50px));
+}
+
+.video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #111111;
+}
+
+.controls {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.controls button {
+  min-height: 2.3rem;
+  padding: 0.4rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #111111;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 3px;
+  }
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}
+
+@media (max-width: 700px) {
+  .frame {
+    width: min(82vw, 22rem);
+    height: min(52vw, 14rem);
+    border-radius: 14px;
+  }
+
+  .title {
+    max-width: 12ch;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordMask span {
+    transform: none;
+  }
+}

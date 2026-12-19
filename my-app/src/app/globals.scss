@@ -101,6 +101,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+body:has(#hero) {
+  background: #ffffff;
+  color: #111111;
+}
+
 .pageContainer {
   width: min(
     calc(100% - var(--page-gutter) * 2),

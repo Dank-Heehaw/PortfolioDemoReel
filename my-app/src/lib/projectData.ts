@@ -57,36 +57,34 @@ export const getProjects = cache(async function getProjects() {
   ];
 });
 
-const FEATURED_MAX = 10;
-
-export function evenFeaturedList<T>(projects: T[]) {
-  const capped = projects.slice(0, FEATURED_MAX);
-  return capped.slice(0, capped.length - (capped.length % 2));
+function localFeaturedProjects() {
+  return PROJECT_INDEX.filter((project) => project.featured);
 }
 
 export const getFeaturedProjects = cache(async function getFeaturedProjects() {
-  const localFeatured = evenFeaturedList(PROJECT_INDEX.filter((project) => project.featured));
+  const localFeatured = localFeaturedProjects();
 
   if (process.env.NEXT_PUBLIC_SANITY_PROJECT_ID && process.env.NEXT_PUBLIC_SANITY_DATASET) {
-    const { client } = await import("@/sanity/lib/client");
-    const result = await client.fetch<{ projects?: SanityProject[] | null } | null>(
-      FEATURED_PROJECTS_QUERY,
-    );
-    const sanityProjects = (result?.projects ?? []).filter((project) => project?.slug);
-
-    if (sanityProjects.length) {
-      const localProjects = new Map(PROJECT_INDEX.map((project) => [project.slug, project]));
-      const featured = evenFeaturedList(
-        sanityProjects
-          .map((project) => normalizeProject(project, localProjects.get(project.slug || "")))
-          .filter((project): project is ProjectIndexItem => Boolean(project)),
+    try {
+      const { client } = await import("@/sanity/lib/client");
+      const result = await client.fetch<{ projects?: SanityProject[] | null } | null>(
+        FEATURED_PROJECTS_QUERY,
       );
-      if (featured.length) return featured;
+      const sanityProjects = (result?.projects ?? []).filter((project) => project?.slug);
+
+      if (sanityProjects.length) {
+        const localProjects = new Map(PROJECT_INDEX.map((project) => [project.slug, project]));
+        const featured = sanityProjects
+          .map((project) => normalizeProject(project, localProjects.get(project.slug || "")))
+          .filter((project): project is ProjectIndexItem => Boolean(project));
+        if (featured.length) return featured;
+      }
+    } catch {
+      // Published reads need no token. Fall back when Sanity is unreachable.
     }
   }
 
-  const flagged = evenFeaturedList((await getProjects()).filter((project) => project.featured));
-  return flagged.length ? flagged : localFeatured;
+  return localFeatured;
 });
 
 export const getProjectBySlug = cache(async function getProjectBySlug(slug: string) {

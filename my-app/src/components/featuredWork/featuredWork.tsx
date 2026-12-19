@@ -12,11 +12,11 @@ import styles from "./featuredWork.module.scss";
 
 const revealedCards = new Set<string>();
 
-function ArtworkLayers({ mark, number }: { mark: string; number: string }) {
+function ArtworkFallback({ title, number }: { title: string; number: string }) {
   return (
     <>
       <span className={styles.artworkOrb} />
-      <span className={styles.artworkMark}>{mark}</span>
+      <span className={styles.artworkMark}>{title}</span>
       <span className={styles.artworkNumber}>{number}</span>
     </>
   );
@@ -114,7 +114,7 @@ export default function FeaturedWork({ projects }: { projects: ProjectIndexItem[
         }
       });
 
-      onTick = (_time: number, deltaMs = 16) => {
+      onTick = (_time = 0, deltaMs = 16) => {
         const dt = Math.min(0.05, deltaMs / 1000);
         const view = window.innerHeight;
         motions.forEach((motion) => {
@@ -172,13 +172,14 @@ export default function FeaturedWork({ projects }: { projects: ProjectIndexItem[
       gsap.ticker.remove(onTick);
       ctx.revert();
     };
-  }, []);
+  }, [projects]);
 
   return (
     <section
       className={styles.featured}
       id="featured-work"
       aria-labelledby="featured-work-title"
+      data-footer-overlap=""
       ref={sectionRef}
     >
       <div className={`pageContainer ${styles.content}`}>
@@ -193,31 +194,6 @@ export default function FeaturedWork({ projects }: { projects: ProjectIndexItem[
 
         <div className={styles.projectGrid}>
           {projects.map((project, index) => {
-            const artworkClass =
-              project.slug === "photography"
-                ? styles.artworkTiff
-                : project.slug === "william-sonoma"
-                  ? styles.artworkSonoma
-                  : project.slug === "ford"
-                    ? styles.artworkBronco
-                    : project.slug === "workday-applicant-framework"
-                      ? styles.artworkWorkday
-                      : project.slug === "nature-cycle"
-                        ? styles.artworkNature
-                        : styles.artworkNectar;
-            const artworkMark =
-              project.slug === "photography"
-                ? "TIFF"
-                : project.slug === "william-sonoma"
-                  ? "WILLIAMS SONOMA"
-                  : project.slug === "ford"
-                    ? "BRONCO"
-                    : project.slug === "workday-applicant-framework"
-                      ? "workday"
-                      : project.slug === "nature-cycle"
-                        ? "NATURECYCLE"
-                        : "NECTAR";
-
             return (
               <article className={styles.card} data-project-card={project.slug} key={project.slug}>
                 <a
@@ -227,20 +203,15 @@ export default function FeaturedWork({ projects }: { projects: ProjectIndexItem[
                 >
                   <div className={styles.artwork} data-card-media>
                     <div
-                      className={`${styles.artworkFace} ${project.cover ? "" : artworkClass}`}
-                      style={
-                        project.cover
-                          ? {
-                              backgroundImage: `url("${project.cover}")`,
-                              backgroundPosition: "center",
-                              backgroundSize: "cover",
-                            }
-                          : undefined
-                      }
+                      className={`${styles.artworkFace} ${project.cover ? "" : styles.artworkFallback}`}
                       aria-hidden="true"
                     >
-                      {project.cover ? null : (
-                        <ArtworkLayers mark={artworkMark} number={String(index + 1).padStart(2, "0")} />
+                      {project.cover ? (
+                        // CMS and local covers are plain URLs, including Sanity CDN assets.
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={project.cover} alt="" />
+                      ) : (
+                        <ArtworkFallback title={project.title} number={String(index + 1).padStart(2, "0")} />
                       )}
                     </div>
                   </div>

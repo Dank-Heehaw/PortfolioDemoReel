@@ -34,13 +34,15 @@
     "remixicon": "^4.9.1",
     "sanity": "^5.31.2",
     "scss": "^0.2.4",
-    "styled-components": "^6.7.0"
+    "styled-components": "^6.7.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/markdown-it": "^14.2.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",

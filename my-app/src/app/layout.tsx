@@ -3,7 +3,7 @@ import Script from "next/script";
 import "remixicon/fonts/remixicon.css";
 import "./globals.scss";
 import SiteHeader from "../components/siteHeader/siteHeader";
-import SiteFooter from "../components/siteFooter/siteFooter";
+import SiteFooterGate from "../components/siteFooter/siteFooterGate";
 import SiteMotion from "../components/loader/siteMotion";
 import SiteCursor from "../components/siteCursor/siteCursor";
 import PageTransition from "../components/navElement/pageTransition";
@@ -32,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <SiteHeader />
             <PageTransition>
               {children}
-              <SiteFooter />
+              <SiteFooterGate />
             </PageTransition>
           </div>
         </SiteMotion>
