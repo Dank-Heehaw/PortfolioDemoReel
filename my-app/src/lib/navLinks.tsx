@@ -99,10 +99,9 @@ export function menuCurrentFor(routeId = "") {
   return routeId;
 }
 
-/** Footer stays off the full-bleed pages (home, contact, archive, about). */
+/** Homepage footer overlaps Featured Work. Contact, archive, and about stay full-bleed. */
 export function shouldShowFooter(routeId = "") {
   return (
-    routeId !== "home" &&
     routeId !== "contact" &&
     routeId !== "archive" &&
     routeId !== "about"
