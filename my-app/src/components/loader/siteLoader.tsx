@@ -10,7 +10,7 @@ export default function SiteLoader() {
           <div className="loader__meta-band">
             <span className="loader__coord loader__reveal">43.6532° N</span>
             <span className="loader__coord loader__reveal">079.3832° W</span>
-            <span className="loader__meta loader__reveal">Portfolio Demo Reel</span>
+            <span className="loader__meta loader__reveal">Portfolio Demo</span>
           </div>
           <div className="loader__stage">
             <div className="loader__copy">

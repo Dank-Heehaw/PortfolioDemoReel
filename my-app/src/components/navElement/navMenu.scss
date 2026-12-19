@@ -1,7 +1,9 @@
-﻿/* Exact menu styles from origin/main (Dank-Heehaw/PortfolioDemoReel). */
+@use "../../scss/type" as *;
+
+/* Exact menu styles from origin/main (Dank-Heehaw/PortfolioDemoReel). */
 
 :root {
-  --orange: #ef6223;
+  --orange: var(--color-orange);
 }
 
 .site-nav__backdrop {
@@ -10,10 +12,13 @@
   top: 0;
   left: 0;
   right: 0;
-  z-index: 69;
+  // Behind the full-viewport panel. The panel covers the header itself,
+  // so this strip must not paint a bar across that slide.
+  z-index: 59;
   height: var(--nav-height, 4.5rem);
-  background: #0a0a0a;
-  border-bottom: 1px solid rgba(#fff, 0.12);
+  background: var(--color-black);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  visibility: hidden;
   will-change: transform;
   pointer-events: none;
 }
@@ -31,14 +36,18 @@
 
 .nav-menu {
   position: fixed;
-  top: var(--nav-height, 4.5rem);
+  // Full viewport, including the header. yPercent 0 parks the top edge at
+  // y = 0; yPercent 100 slides that whole panel back off the screen.
+  // z-index sits under the header stacking context (70) so the logo, mute,
+  // and menu toggle stay clickable. The header bar itself has no fill.
+  top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 60;
+  z-index: 69;
   display: flex;
-  background: #0a0a0a;
-  color: #f2f2f2;
+  background: var(--color-black);
+  color: var(--color-white);
   overflow-x: hidden;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -66,6 +75,9 @@
   justify-content: stretch;
   width: 100%;
   min-height: 100%;
+  // Links start below the floating controls. The panel background is on
+  // .nav-menu, so this inset stays black and still covers the header.
+  padding-top: var(--nav-height, 4.5rem);
 
   .nav-menu.is-work-open & {
     overflow: hidden;
@@ -88,10 +100,10 @@
       &:hover,
       &:focus-visible {
         background: transparent;
-        color: #f2f2f2;
+        color: var(--color-white);
 
         .nav-menu__icon {
-          color: rgba(#fff, 0.85);
+          color: rgba(255, 255, 255, 0.85);
         }
 
         .nav-menu__label-inner {
@@ -114,7 +126,7 @@
   display: flex;
   align-items: stretch;
   width: 100%;
-  border-bottom: 1px solid rgba(#fff, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   color: inherit;
   text-decoration: none;
   background: transparent;
@@ -132,15 +144,15 @@
 
     &:hover,
     &:focus-visible {
-      background: #e8e8e8;
-      color: #0a0a0a;
+      background: var(--color-slate);
+      color: var(--color-black);
 
       .nav-menu__icon {
-        color: #0a0a0a;
+        color: var(--color-black);
       }
 
       .nav-menu__label-inner {
-        color: #0a0a0a;
+        color: var(--color-black);
       }
     }
   }
@@ -153,8 +165,8 @@
   }
 
   &.is-selecting {
-    background: #e8e8e8;
-    color: #0a0a0a;
+    background: var(--color-slate);
+    color: var(--color-black);
     z-index: 1;
     overflow: visible;
 
@@ -165,11 +177,11 @@
     }
 
     .nav-menu__icon {
-      color: #0a0a0a;
+      color: var(--color-black);
     }
 
     .nav-menu__label-inner {
-      color: #0a0a0a;
+      color: var(--color-black);
     }
 
     .nav-menu__meta {
@@ -177,17 +189,17 @@
     }
   }
 
-  // Work drill-down: stay on dark panel — no white selection band
+  // Work drill-down: stay on dark panel � no white selection band
   &[data-menu-work].is-selecting {
     background: transparent;
-    color: #f2f2f2;
+    color: var(--color-white);
 
     .nav-menu__icon {
-      color: rgba(#fff, 0.85);
+      color: rgba(255, 255, 255, 0.85);
     }
 
     .nav-menu__label-inner {
-      color: #fff;
+      color: var(--color-white);
     }
 
     .nav-menu__meta {
@@ -239,9 +251,12 @@
 }
 
 .nav-menu__icon {
+  display: block;
   width: 1.75rem;
   height: 1.75rem;
-  color: rgba(#fff, 0.85);
+  font-size: 1.75rem;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.85);
   flex-shrink: 0;
 }
 
@@ -262,12 +277,11 @@
   display: block;
   flex-shrink: 1;
   min-width: 0;
-  font-family: var(--font-display), "neue-haas-grotesk-display", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: clamp(2.5rem, 8vh, 6rem);
-  font-weight: 900;
-  font-synthesis: none;
-  letter-spacing: -0.04em;
-  line-height: 1;
+  @include font-display(
+    clamp(2.5rem, 8vh, var(--font-size-display)),
+    $line-height-auto,
+    var(--letter-spacing-display)
+  );
   text-transform: uppercase;
 }
 
@@ -278,10 +292,10 @@
 
 .nav-menu__meta {
   display: block;
-  font-family: var(--font-body), "neue-haas-grotesk-text", "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
+  font-family: var(--font-body);
+  font-size: var(--font-size-overline);
+  font-weight: var(--font-weight-regular);
+  letter-spacing: var(--letter-spacing-label);
   text-transform: uppercase;
   opacity: 0.45;
   white-space: nowrap;
@@ -301,7 +315,7 @@
   gap: 0;
   padding: 0;
   background: transparent;
-  color: #f2f2f2;
+  color: var(--color-white);
 
   &[hidden] {
     display: none;
@@ -332,10 +346,12 @@
 .nav-menu__work-title {
   margin: 0;
   flex: 1;
-  font-size: clamp(2.4rem, 8vw, 5rem);
-  font-weight: 900;
-  letter-spacing: -0.04em;
-  line-height: 0.9;
+  @include font-display(
+    clamp(2.4rem, 8vw, var(--font-size-h1)),
+    $line-height-auto,
+    var(--letter-spacing-display)
+  );
+  line-height: var(--line-height-auto);
   text-transform: uppercase;
 }
 
@@ -375,15 +391,15 @@
   align-items: center;
   gap: 2rem;
   width: 100%;
-  border-bottom: 1px solid rgba(#fff, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
   padding-inline: var(--shell-inset);
   transition: background 0.25s ease, color 0.25s ease;
 
   @media (hover: hover) and (pointer: fine) {
     &:hover,
     &:focus-within {
-      background: #e8e8e8;
-      color: #0a0a0a;
+      background: var(--color-slate);
+      color: var(--color-black);
     }
   }
 }
@@ -410,7 +426,7 @@
 
   .nav-menu__work-cat:hover & .nav-menu__label-inner,
   .nav-menu__work-cat:focus-within & .nav-menu__label-inner {
-    color: #0a0a0a;
+    color: var(--color-black);
   }
 
   &:focus-visible {
@@ -450,12 +466,12 @@
   width: 72%;
   overflow: hidden;
   border-radius: 0.2rem;
-  background-color: #252525;
+  background-color: var(--color-concreate);
   background-image: var(--project-cover);
   background-position: center;
   background-size: cover;
   text-decoration: none;
-  box-shadow: 0 0.5rem 1.5rem rgba(#000, 0.32);
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.32);
   transition:
     transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 0.3s ease;
@@ -594,6 +610,7 @@
   .nav-menu__icon {
     width: 1.35rem;
     height: 1.35rem;
+    font-size: 1.35rem;
   }
 }
 .reveal-line {

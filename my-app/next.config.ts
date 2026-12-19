@@ -5,6 +5,15 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,
+  async redirects() {
+    return [
+      {
+        source: "/pages/workIndex",
+        destination: "/pages/projects",
+        permanent: false,
+      },
+    ];
+  },
 };
 
 export default nextConfig;

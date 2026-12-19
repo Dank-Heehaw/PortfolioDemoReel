@@ -1,3 +1,4 @@
+import {StarIcon} from '@sanity/icons/Star'
 import type {StructureResolver} from 'sanity/structure'
 
 // https://www.sanity.io/docs/structure-builder-cheat-sheet
@@ -8,11 +9,18 @@ export const structure: StructureResolver = (S) =>
       S.documentTypeListItem('post').title('Posts'),
       S.documentTypeListItem('category').title('Categories'),
       S.documentTypeListItem('author').title('Authors'),
+      S.listItem()
+        .title('Featured work')
+        .icon(StarIcon)
+        .id('featuredWork')
+        .child(
+          S.document().schemaType('featuredWork').documentId('featuredWork').title('Featured work'),
+        ),
       S.documentTypeListItem('projectCategory').title('Project Categories'),
       S.divider(),
       ...S.documentTypeListItems().filter(
         (item) =>
           item.getId() &&
-          !['post', 'category', 'author', 'projectCategory'].includes(item.getId()!),
+          !['post', 'category', 'author', 'projectCategory', 'featuredWork'].includes(item.getId()!),
       ),
     ])

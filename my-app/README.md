@@ -1,4 +1,14 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfolio site
+
+This Next.js app uses the Sanity Studio at `/studio` to manage project, journal, and archive content.
+
+## Sanity setup
+
+Copy `.env.example` to `.env.local` and set the public Sanity project ID and dataset. The current public site uses the `production` dataset; only publish content intended to appear on the website. No API token is needed for published content.
+
+Run the app and open [http://localhost:3000/studio](http://localhost:3000/studio) to manage content. The Studio schema is defined in `src/sanity/schemaTypes`; schema changes must be reviewed and deployed to the connected Sanity project before editors can use new fields.
+
+The existing local project catalog, Markdown journal posts, and archive items remain as fallbacks until their Sanity documents are published.
 
 ## Getting Started
 

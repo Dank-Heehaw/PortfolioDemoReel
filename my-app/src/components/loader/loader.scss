@@ -1,5 +1,5 @@
 // Intro loader. Structure matches origin/main `_loader.scss`, using Renew tokens.
-$orange: #ff5e00;
+$orange: var(--color-orange);
 
 .loader {
   --loader-x: 50%;
@@ -11,7 +11,7 @@ $orange: #ff5e00;
   z-index: 100;
   overflow: hidden;
   background: var(--color-black);
-  color: #f2f2f2;
+  color: var(--color-white);
   font-family: var(--font-body);
 
   .reveal-line {
@@ -36,8 +36,8 @@ $orange: #ff5e00;
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(#fff, 0.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(#fff, 0.045) 1px, transparent 1px);
+        linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
       background-size: var(--loader-grid-size) var(--loader-grid-size);
       background-position: center center;
     }
@@ -59,14 +59,14 @@ $orange: #ff5e00;
       opacity: 0;
       -webkit-mask-image: radial-gradient(
         circle 11rem at var(--loader-x) var(--loader-y),
-        #000 0%,
-        rgba(#000, 0.55) 38%,
+        var(--color-black) 0%,
+        rgba(0, 0, 0, 0.55) 38%,
         transparent 72%
       );
       mask-image: radial-gradient(
         circle 11rem at var(--loader-x) var(--loader-y),
-        #000 0%,
-        rgba(#000, 0.55) 38%,
+        var(--color-black) 0%,
+        rgba(0, 0, 0, 0.55) 38%,
         transparent 72%
       );
       transition: opacity 0.35s ease;
@@ -118,7 +118,7 @@ $orange: #ff5e00;
     text-transform: uppercase;
     opacity: 0;
     transform: translateY(12px);
-    color: rgba(#fff, 0.42);
+    color: rgba(255, 255, 255, 0.42);
   }
 
   &__meta {
@@ -181,7 +181,7 @@ $orange: #ff5e00;
     align-items: flex-start;
     gap: 0.1rem;
     font-family: var(--font-display);
-    font-weight: 800;
+    font-weight: var(--font-weight-heavy);
     letter-spacing: -0.05em;
     line-height: 0.85;
   }
@@ -209,7 +209,7 @@ $orange: #ff5e00;
   &__track {
     width: 100%;
     height: 3px;
-    background: rgba(#fff, 0.12);
+    background: rgba(255, 255, 255, 0.12);
   }
 
   &__bar {

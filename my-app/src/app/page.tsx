@@ -1,55 +1,38 @@
-"use client";
-
-import { useEffect, useRef } from "react";
+import { Suspense } from "react";
+import FeaturedWork from "@/components/featuredWork/featuredWork";
+import { evenFeaturedList, getFeaturedProjects } from "@/lib/projectData";
+import { PROJECT_INDEX } from "@/lib/projectindex";
 import styles from "./page.module.scss";
 
+const featuredFallback = evenFeaturedList(
+  PROJECT_INDEX.filter((project) => project.featured),
+);
+
 export default function Home() {
-  const heroContentRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const heroContent = heroContentRef.current;
-    const footer = document.getElementById("footer");
-
-    if (!heroContent || !footer) {
-      console.error("Hero blur requires the hero content and site footer.");
-      return;
-    }
-
-    const updateBlur = () => {
-      const progress = Math.min(
-        1,
-        Math.max(0, (window.innerHeight - footer.getBoundingClientRect().top) / window.innerHeight),
-      );
-      heroContent.style.setProperty("--hero-content-blur", `${progress * 12}px`);
-    };
-
-    updateBlur();
-    window.addEventListener("scroll", updateBlur, { passive: true });
-    window.addEventListener("resize", updateBlur);
-
-    return () => {
-      window.removeEventListener("scroll", updateBlur);
-      window.removeEventListener("resize", updateBlur);
-    };
-  }, []);
-
   return (
-    <main className={styles.hero}>
-      <div ref={heroContentRef} className={`pageContainer ${styles.heroInner}`}>
-        <p className={styles.eyebrow}>INDEPENDENT DESIGNER &amp; DIGITAL CREATIVE</p>
-        <h1>
-          Design that
-          <br />
-          moves people.
-        </h1>
-        <p className={styles.intro}>
-          I create thoughtful visual identities, motion, and digital experiences.
-        </p>
-        <a className={styles.scrollCue} href="#footer">
-          SCROLL TO EXPLORE
-          <i className="ri-arrow-down-line" aria-hidden="true" />
-        </a>
-      </div>
+    <main>
+      <section className={styles.hero}>
+        <div className={`pageContainer ${styles.heroContent}`}>
+          <p className={styles.eyebrow}>PORTFOLIO / 2026</p>
+          <h1 className={styles.heroTitle}>
+            Waheed Khan
+            <br />
+            <span className={styles.heroSubtitle}>Portfolio</span>
+          </h1>
+          <a className={styles.scrollCue} href="#featured-work">
+            <span>SCROLL TO EXPLORE</span>
+            <i className="ri-arrow-down-line" aria-hidden="true" />
+          </a>
+        </div>
+      </section>
+      <Suspense fallback={<FeaturedWork projects={featuredFallback} />}>
+        <FeaturedProjects />
+      </Suspense>
     </main>
   );
+}
+
+async function FeaturedProjects() {
+  const projects = await getFeaturedProjects();
+  return <FeaturedWork projects={projects} />;
 }

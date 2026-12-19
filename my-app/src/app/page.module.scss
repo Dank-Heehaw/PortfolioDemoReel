@@ -1,5 +1,7 @@
+﻿@use "../scss/type" as *;
+
 .hero {
-  position: sticky;
+  position: relative;
   z-index: 0;
   top: 0;
   display: flex;
@@ -12,54 +14,74 @@
     var(--color-black);
 }
 
-.heroInner {
-  padding-block: 8rem 4rem;
-  filter: blur(var(--hero-content-blur, 0px));
+.heroContent {
+  position: relative;
+  z-index: 1;
+  padding-block: 9rem 6rem;
 }
 
 .eyebrow {
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
   color: var(--color-orange);
+  font-family: var(--font-body);
   font-size: var(--font-size-small-label);
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--letter-spacing-label);
+  text-transform: uppercase;
 }
 
-.hero h1 {
-  max-width: 12ch;
-  font-family: var(--font-display);
-  font-size: clamp(3.5rem, 10vw, 9rem);
-  font-weight: 700;
-  letter-spacing: -0.07em;
-  line-height: 0.92;
+.heroTitle {
+  max-width: 14ch;
+  @include font-display(
+    clamp(var(--font-size-h2), 11vw, var(--font-size-display)),
+    $line-height-auto,
+    var(--letter-spacing-display)
+  );
 }
 
-.intro {
-  max-width: 34rem;
-  margin-top: 2rem;
-  color: var(--color-slate);
-  font-size: clamp(1rem, 1.5vw, 1.25rem);
-  line-height: 1.5;
+.heroSubtitle {
+  color: rgba(255, 255, 255, 0.55);
 }
 
 .scrollCue {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  margin-top: 4rem;
+  margin-top: clamp(3rem, 8vh, 6rem);
   color: var(--color-white);
   font-size: 0.7rem;
   font-weight: 700;
   letter-spacing: 0.08em;
+  transition: color 0.2s ease;
+
+  &:hover {
+    color: var(--color-orange);
+  }
 }
 
-.scrollCue i {
+.scrollCue i,
+.heroIndex {
   color: var(--color-orange);
   font-size: 1rem;
 }
 
 @media (max-width: 560px) {
-  .hero h1 {
-    font-size: clamp(3rem, 16vw, 5rem);
+  .heroContent {
+    padding-block: 7rem 5rem;
+  }
+
+  .heroTitle {
+    font-size: clamp(3.5rem, 16vw, 5.5rem);
+  }
+
+  .eyebrow {
+    max-width: 20rem;
+    font-size: 0.65rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollCue {
+    transition: none;
   }
 }

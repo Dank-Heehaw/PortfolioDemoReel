@@ -21,7 +21,7 @@ export const NAV_LINKS: NavLink[] = [
   },
   {
     id: "work",
-    path: "/pages/workIndex",
+    path: "/pages/projects",
     label: "Work",
     align: "right",
     meta: "Featured projects",
@@ -37,7 +37,7 @@ export const NAV_LINKS: NavLink[] = [
   },
   {
     id: "archive",
-    path: "/archive",
+    path: "/pages/archive",
     label: "Archive",
     align: "left",
     meta: "Past work",
@@ -45,7 +45,7 @@ export const NAV_LINKS: NavLink[] = [
   },
   {
     id: "journal",
-    path: "/journal",
+    path: "/pages/journal",
     label: "Journal",
     align: "left",
     meta: "Notes & process",
@@ -73,12 +73,12 @@ export function normalizePath(pathname = "/") {
 export function routeIdFromPath(pathname = "/") {
   const path = normalizePath(pathname);
   if (path === "/") return "home";
-  if (path === "/pages/workIndex" || path === "/work") return "work";
+  if (path === "/pages/projects" || path === "/pages/workIndex" || path === "/work") return "work";
   if (path.startsWith("/pages/project/") || path.startsWith("/work/")) return "project";
   if (path === "/about") return "about";
-  if (path === "/archive") return "archive";
-  if (path === "/journal") return "journal";
-  if (path.startsWith("/journal/")) return "journal-post";
+  if (path === "/pages/archive" || path === "/archive") return "archive";
+  if (path === "/pages/journal" || path === "/journal") return "journal";
+  if (path.startsWith("/pages/journal/") || path.startsWith("/journal/")) return "journal-post";
   if (path === "/contact") return "contact";
   return "not-found";
 }

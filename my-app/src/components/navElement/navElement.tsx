@@ -196,7 +196,8 @@ export default function NavElement({ open, onClose }: NavElementProps) {
       menu,
     );
 
-    // Keep the menu panel tucked under the header bar.
+    // Inset the rows below the floating controls. The panel box itself is the
+    // full viewport (top: 0), so this height is not a clip under the header.
     const syncNavHeight = () => {
       const height = header?.offsetHeight || 72;
       document.documentElement.style.setProperty("--nav-height", `${height}px`);
@@ -210,7 +211,8 @@ export default function NavElement({ open, onClose }: NavElementProps) {
       gsap.killTweensOf([menu, backdrop, ...rows, ...icons, ...textLines]);
     }
 
-    // Closed resting state: panel below the screen, backdrop above, text hidden.
+    // Closed resting state: the full-viewport panel is one height below the
+    // screen, so the open slide crosses the header. Text stays hidden.
     function setClosedPose() {
       if (prefersReducedMotion) return;
       gsap.set(textLines, { yPercent: 110 });
@@ -285,7 +287,8 @@ export default function NavElement({ open, onClose }: NavElementProps) {
       });
 
       if (prefersReducedMotion) {
-        gsap.set([menu, backdrop], { yPercent: 0 });
+        gsap.set(menu, { yPercent: 0 });
+        gsap.set(backdrop, { yPercent: -100 });
         gsap.set(textLines, { yPercent: 0 });
         gsap.set(icons, { autoAlpha: 1, scale: 1, y: 0 });
       } else {
@@ -298,8 +301,9 @@ export default function NavElement({ open, onClose }: NavElementProps) {
         });
         timelineRef.current = tl;
 
-        // 1) Black panel + header backdrop slide into place together.
-        tl.to(backdrop, { yPercent: 0, duration: 0.85, ease: "power4.inOut" }, 0);
+        // 1) Black panel slides up over the header to the top of the viewport.
+        //    yPercent 0 is the element's own top (top: 0), not the header bottom.
+        tl.to(backdrop, { yPercent: -100, duration: 0.85, ease: "power4.inOut" }, 0);
         tl.to(menu, { yPercent: 0, duration: 0.85, ease: "power4.inOut" }, 0);
 
         // 2) Each row's text and icon reveal with a stagger.

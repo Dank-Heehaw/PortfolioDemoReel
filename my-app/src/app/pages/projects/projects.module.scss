@@ -1,0 +1,29 @@
+@use "../../../scss/type" as *;
+
+.page {
+  --header-offset: calc(
+    max(1.15rem, env(safe-area-inset-top, 0px)) + 2.75rem + 1.15rem
+  );
+
+  margin-top: calc(-1 * var(--header-offset));
+  background: var(--color-black);
+  color: var(--color-white);
+  min-height: 100svh;
+}
+
+.inner {
+  padding-top: calc(var(--header-offset) + clamp(2rem, 6vh, 4.5rem));
+  padding-bottom: clamp(4rem, 10vh, 7rem);
+}
+
+.header {
+  margin-bottom: clamp(2rem, 5vh, 3.5rem);
+}
+
+.title {
+  margin: 0;
+  background: transparent;
+  color: var(--color-white);
+  @include font-display($font-size-h1, $line-height-auto, $letter-spacing-display);
+  text-align: start;
+}

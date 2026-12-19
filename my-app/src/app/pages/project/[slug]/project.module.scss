@@ -1,0 +1,84 @@
+@use "../../../../scss/type" as *;
+
+.page {
+  --header-offset: calc(
+    max(1.15rem, env(safe-area-inset-top, 0px)) + 2.75rem + 1.15rem
+  );
+
+  margin-top: calc(-1 * var(--header-offset));
+  background: var(--color-black);
+  color: var(--color-white);
+  min-height: 100svh;
+}
+
+.inner {
+  padding-top: calc(var(--header-offset) + clamp(2rem, 6vh, 4.5rem));
+  padding-bottom: clamp(4rem, 10vh, 7rem);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 2.5rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-family: $font-body;
+  font-size: $font-size-small-label;
+  font-weight: $font-weight-bold;
+  letter-spacing: $letter-spacing-label;
+  text-transform: uppercase;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-orange);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 4px;
+  }
+}
+
+.meta {
+  margin-bottom: 0.85rem;
+  color: var(--color-orange);
+  font-family: $font-body;
+  font-size: $font-size-small-label;
+  font-weight: $font-weight-bold;
+  letter-spacing: $letter-spacing-label;
+  text-transform: uppercase;
+}
+
+.title {
+  max-width: 12ch;
+  @include font-display($font-size-index-title, $line-height-display, $letter-spacing-display);
+}
+
+.hero {
+  position: relative;
+  min-height: 18rem;
+  margin-top: clamp(2.5rem, 7vw, 6rem);
+  overflow: hidden;
+  border-radius: 0.9rem;
+
+  img {
+    object-fit: cover;
+  }
+}
+
+.summary,
+.body,
+.contribution {
+  max-width: 48rem;
+  margin-top: 2rem;
+  color: rgba(242, 242, 242, 0.76);
+  font-family: $font-body;
+  font-size: clamp(1rem, 1.4vw, 1.2rem);
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+.summary {
+  color: var(--color-white);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+}

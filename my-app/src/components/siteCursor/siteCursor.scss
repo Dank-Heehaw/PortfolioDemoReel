@@ -1,0 +1,107 @@
+// Original ring cursor from main (src/scss/components/_cursor.scss).
+$orange: var(--color-orange);
+$ink: var(--color-ink);
+
+.site-cursor {
+  --orange: #{$orange};
+  --ink: #{$ink};
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  // White ink, inverted by the pixels underneath: black on white, white on black.
+  mix-blend-mode: difference;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  will-change: left, top;
+
+  &__ring {
+    position: relative;
+    display: block;
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid var(--color-white);
+    border-radius: 50%;
+    background: transparent;
+    transition:
+      width 0.2s ease,
+      height 0.2s ease,
+      border-color 0.2s ease,
+      background 0.2s ease;
+
+    // Orange plus — hidden at rest, visible only on interactive hover
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      background: var(--orange);
+      opacity: 0;
+      transition: opacity 0.2s ease, background 0.2s ease;
+    }
+
+    &::before {
+      width: 8px;
+      height: 1.5px;
+      transform: translate(-50%, -50%);
+    }
+
+    &::after {
+      width: 1.5px;
+      height: 8px;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  // Orange stays orange. Difference would turn it blue on a light page.
+  &.is-hover,
+  &.is-down {
+    mix-blend-mode: normal;
+  }
+
+  &.is-hover &__ring {
+    width: 22px;
+    height: 22px;
+    border-color: var(--orange);
+    background: rgba($orange, 0.12);
+
+    &::before,
+    &::after {
+      opacity: 1;
+    }
+  }
+
+  &.is-down &__ring {
+    width: 8px;
+    height: 8px;
+    background: var(--orange);
+    border-color: var(--orange);
+
+    &::before,
+    &::after {
+      opacity: 0;
+    }
+  }
+}
+
+html.has-custom-cursor .site-cursor {
+  display: block;
+}
+
+@media (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .site-cursor {
+    display: none !important;
+  }
+}
+
+html.has-custom-cursor,
+html.has-custom-cursor body {
+  cursor: none;
+}
+
+html.has-custom-cursor .sitePage,
+html.has-custom-cursor .sitePage *,
+html.has-custom-cursor .loader,
+html.has-custom-cursor .loader * {
+  cursor: none !important;
+}

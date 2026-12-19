@@ -5,6 +5,7 @@ import "./globals.scss";
 import SiteHeader from "../components/siteHeader/siteHeader";
 import SiteFooter from "../components/siteFooter/siteFooter";
 import SiteMotion from "../components/loader/siteMotion";
+import SiteCursor from "../components/siteCursor/siteCursor";
 import PageTransition from "../components/navElement/pageTransition";
 
 
@@ -17,12 +18,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://use.typekit.net" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://p.typekit.net" crossOrigin="anonymous" />
         <link rel="stylesheet" href="https://use.typekit.net/sqk3heu.css" />
       </head>
       <body suppressHydrationWarning>
         <Script id="portfolio-intro-state" strategy="beforeInteractive">
           {`try{if(sessionStorage.getItem("portfolio-intro")==="1"){document.documentElement.classList.add("intro-done")}else{document.documentElement.classList.add("intro-start")}}catch(e){}`}
         </Script>
+        <SiteCursor />
         <SiteMotion>
           <div className="sitePage" data-site-page>
             <SiteHeader />

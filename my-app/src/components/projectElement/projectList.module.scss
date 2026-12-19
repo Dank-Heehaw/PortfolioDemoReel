@@ -1,0 +1,306 @@
+@use "../../scss/type" as *;
+
+.index {
+  --index-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.filters {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.filterLabel {
+  flex: 0 0 auto;
+  color: var(--color-orange);
+  font-family: $font-body;
+  font-size: $font-size-overline;
+  font-weight: $font-weight-bold;
+  letter-spacing: $letter-spacing-label;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pills {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  min-width: 0;
+  gap: 0.45rem;
+}
+
+.measure {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.45rem;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.more {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.menu {
+  position: absolute;
+  z-index: 8;
+  top: calc(100% + 0.45rem);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 12.5rem;
+  padding: 0.4rem;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 1rem;
+  background: var(--color-black);
+}
+
+.menuItem {
+  width: 100%;
+  padding: 0.48rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-white);
+  font: inherit;
+  font-family: $font-body;
+  font-size: $font-size-pill;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-ui;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--color-orange);
+    color: var(--color-black);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 2px;
+  }
+}
+
+.menuItemActive {
+  background: var(--color-white);
+  color: var(--color-black);
+
+  &:hover,
+  &:focus-visible {
+    background: var(--color-white);
+    color: var(--color-black);
+  }
+}
+
+.pillIndicator {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  background: var(--color-white);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, width, height;
+}
+
+.pill {
+  position: relative;
+  flex: 0 0 auto;
+  padding: 0.48rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-white);
+  font: inherit;
+  font-family: $font-body;
+  font-size: $font-size-pill;
+  font-weight: $font-weight-regular;
+  line-height: $line-height-ui;
+  white-space: nowrap;
+  cursor: pointer;
+
+  &::after {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: inherit;
+    content: "";
+    pointer-events: none;
+    transition: border-color 220ms var(--index-ease);
+  }
+
+  &:hover::after {
+    border-color: var(--color-orange);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 3px;
+  }
+}
+
+.pillLabel {
+  position: relative;
+  z-index: 3;
+  display: block;
+  color: var(--color-white);
+  mix-blend-mode: difference;
+  white-space: nowrap;
+}
+
+.pillActive {
+  background: var(--color-white);
+}
+
+.pills[data-ready="true"] .pillActive {
+  background: transparent;
+}
+
+.list {
+  list-style: none;
+}
+
+.row {
+  position: relative;
+  z-index: 0;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 1.2rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--color-white);
+  font-family: $font-body;
+  font-size: $font-size-index-row;
+  font-weight: $font-weight-medium;
+  font-synthesis: none;
+
+  &::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0 -1rem;
+    background: var(--color-white);
+    content: "";
+    opacity: 0;
+    transform: scaleY(0.92);
+    transition:
+      opacity 260ms var(--index-ease),
+      transform 360ms var(--index-ease);
+  }
+
+  &:hover,
+  &:focus-visible,
+  &[data-previewing="true"] {
+    z-index: 4;
+  }
+
+  &:hover,
+  &:focus-visible {
+    color: var(--color-black);
+
+    &::before {
+      opacity: 1;
+      transform: scaleY(1);
+    }
+
+    .number,
+    .category,
+    time {
+      opacity: 0.7;
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-orange);
+    outline-offset: 4px;
+  }
+}
+
+.title,
+.number,
+.category,
+.row time {
+  position: relative;
+  animation: enter 480ms var(--index-ease) both;
+  animation-delay: var(--row-delay, 0ms);
+}
+
+.title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: $font-display;
+  font-size: $font-size-h4;
+  font-weight: $font-weight-bold;
+  letter-spacing: $letter-spacing-row;
+  line-height: $line-height-auto;
+}
+
+.number,
+.category,
+.row time {
+  font-family: $font-body;
+  font-size: $font-size-small-label;
+  font-weight: $font-weight-medium;
+  letter-spacing: $letter-spacing-meta;
+  text-transform: none;
+  white-space: nowrap;
+  opacity: 0.7;
+}
+
+@keyframes enter {
+  from {
+    filter: blur(3px);
+  }
+
+  to {
+    filter: blur(0);
+  }
+}
+
+@media (max-width: 720px) {
+  .filters {
+    flex-wrap: nowrap;
+    gap: 0.65rem;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 0.65rem;
+
+    .number {
+      display: none;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill,
+  .menu,
+  .menuItem,
+  .row,
+  .row::before,
+  .title,
+  .number,
+  .category,
+  .row time {
+    animation: none;
+    transition: none;
+  }
+}

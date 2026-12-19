@@ -1,4 +1,5 @@
 import styles from "./siteFooter.module.scss";
+import FooterTextReveal from "./footerTextReveal";
 
 const socialLinks = [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/sawaheedkhan/" },
@@ -12,10 +13,11 @@ const email = "awk.sowdagar@outlook.com";
 export default function SiteFooter() {
     return (
         <footer className={styles.siteFooter} id="footer">
+            <FooterTextReveal />
             <section className={styles.footerMain}>
                 <div className={`pageContainer ${styles.footerInner}`}>
                     <section className={styles.footerGrid}>
-                        <address className={styles.location}>
+                        <address className={styles.location} data-footer-reveal>
                             NORTH YORK
                             <br />
                             ON, M3J 0E3
@@ -23,50 +25,53 @@ export default function SiteFooter() {
                             CANADA
                         </address>
 
-                        <article className={styles.contactDetails}>
-                            <nav className={styles.socialLinks} aria-label="Social media">
-                                {socialLinks.map(({ label, href }) => (
-                                    <a key={label} href={href} target="_blank" rel="noreferrer">
-                                        {label}
-                                    </a>
-                                ))}
-                            </nav>
-                            <span className={styles.emailLabel}>Email
-                                <a className={styles.emailAddress} href={`mailto:${email}`}>
-                                    <br />
-                                    {email}
+                        <nav className={styles.socialLinks} aria-label="Social media">
+                            {socialLinks.map(({ label, href }) => (
+                                <a key={label} href={href} target="_blank" rel="noreferrer" data-footer-reveal>
+                                    {label}
                                 </a>
-                            </span>
+                            ))}
+                        </nav>
 
-                        </article>
+                        <div className={styles.emailLabel} data-footer-reveal>
+                            Email
+                            <a className={styles.emailAddress} href={`mailto:${email}`}>
+                                <br />
+                                {email}
+                            </a>
+                        </div>
 
                         <article className={styles.collaboration} aria-labelledby="footer-title">
-                            <h2 id="footer-title">
+                            <h2 id="footer-title" data-footer-reveal>
                                 Looking for more information
                                 <br />
                                 Let&apos;s Collaborate
                             </h2>
-                            <p>Brand, motion, and digital work for teams who care about craft.</p>
-                            <div className={styles.actions}>
-                                <a className={styles.emailButton} href={`mailto:${email}`}>
-                                    <span>Email Me</span>
-                                    <i className="ri-arrow-right-line" aria-hidden="true" />
-                                </a>
-                                <a className={styles.resumeButton} href="/resume.pdf" download>
-                                    Resume / CV
-                                </a>
-                            </div>
+                            <p data-footer-reveal>Brand, motion, and digital work for teams who care about craft.</p>
                         </article>
+
+                        <div className={styles.actions}>
+                            <a className={styles.emailButton} href={`mailto:${email}`} data-footer-reveal>
+                                <span className={styles.emailButtonLabel}>Email Me</span>
+                                <i
+                                    className={`ri-arrow-right-line ${styles.emailButtonArrow}`}
+                                    aria-hidden="true"
+                                />
+                            </a>
+                            <a className={styles.resumeButton} href="/resume.pdf" download data-footer-reveal>
+                                Resume / CV
+                            </a>
+                        </div>
                     </section>
 
                     <div className={styles.legal}>
-                        <span>©2026 GRAVEYARD SHIFT DESIGNS</span>
-                        <span>BUILT BY WAHEED KHAN</span>
+                        <span data-footer-reveal="wipe">©2026 GRAVEYARD SHIFT DESIGNS</span>
+                        <span data-footer-reveal="wipe">BUILT BY WAHEED KHAN</span>
                     </div>
                 </div>
             </section>
 
-            <div className={styles.nextPage}>
+            <section className={styles.nextPage}>
                 <div className={`pageContainer ${styles.nextPageTop}`}>
                     <div>
                         <p className={styles.scrollPrompt}>
@@ -76,7 +81,7 @@ export default function SiteFooter() {
                         </p>
                         <p className={styles.pageLabel}>PAGE</p>
                     </div>
-                    <a className={styles.nextPageLink} href="/work">
+                    <a className={styles.nextPageLink} href="/pages/projects">
                         <span>NEXT PAGE</span>
                         <span className={styles.nextPageRule} aria-hidden="true" />
                         <i className="ri-arrow-right-line" aria-hidden="true" />
@@ -87,7 +92,7 @@ export default function SiteFooter() {
                     <span>079.3832° W</span>
                     <span>GRAVEYARD SHIFT DESIGN</span>
                 </div>
-            </div>
+            </section>
         </footer>
     );
 }
