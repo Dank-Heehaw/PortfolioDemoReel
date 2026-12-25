@@ -3,8 +3,8 @@
   z-index: 1;
   padding-block: clamp(5rem, 11svh, 8rem) clamp(4rem, 9svh, 7rem);
   overflow: visible;
-  background: var(--color-ink);
-  color: var(--color-white);
+  background: #fff;
+  color: var(--color-black);
 }
 
 .content {
@@ -31,7 +31,7 @@
 .summary {
   max-width: 16rem;
   margin-left: auto;
-  color: rgba(242, 242, 242, 0.72);
+  color: rgba(10, 10, 10, 0.68);
   font-family: var(--font-body);
   font-size: var(--font-size-overline);
   font-weight: var(--font-weight-regular);
@@ -291,7 +291,7 @@
 .projectTags {
   min-height: 1em;
   margin-bottom: 0.45rem;
-  color: rgba(242, 242, 242, 0.58);
+  color: rgba(10, 10, 10, 0.58);
   font-size: 0.65rem;
   font-weight: 400;
   letter-spacing: 0.02em;
@@ -385,7 +385,7 @@
   width: 0.9em;
   height: 0.9em;
   place-items: center;
-  color: var(--color-white);
+  color: var(--color-black);
   font-size: clamp(1.5rem, 2.8vw, 2.35rem);
   opacity: 0;
   transform: translate3d(calc(-100% - 0.35em), -50%, 0);
@@ -416,8 +416,8 @@
   // so the shared arrow / label / dot motion has the same room.
   padding: 0.75rem 2.1rem;
   border-radius: 999px;
-  background: #f4f4f6;
-  color: var(--color-black);
+  background: var(--color-concreate);
+  color: var(--color-white);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.14em;

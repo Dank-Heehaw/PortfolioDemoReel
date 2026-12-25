@@ -10,6 +10,7 @@ export type ProjectIndexItem = {
   slug: string;
   title: string;
   category: string;
+  pageType?: "design" | "web";
   /** Up to three labels shown on a featured card. Falls back to `category`. */
   tags?: string[];
   year: string;
@@ -25,10 +26,26 @@ export type ProjectIndexItem = {
   body?: string;
   hero?: string;
   heroAlt?: string;
-  devices?: Array<{ _key: string; label?: string; src?: string; alt?: string }>;
+  devices?: Array<{
+    _key: string;
+    label?: string;
+    src?: string;
+    alt?: string;
+    width?: number;
+    height?: number;
+  }>;
   video?: { src?: string; label?: string; poster?: string };
   shortVideo?: { src?: string; label?: string; poster?: string };
-  gallery?: Array<{ _key: string; src?: string; alt?: string; layout?: "half" | "full" }>;
+  gallery?: Array<{
+    _key: string;
+    src?: string;
+    alt?: string;
+    layout?: "half" | "full";
+    width?: number;
+    height?: number;
+  }>;
+  heroWidth?: number;
+  heroHeight?: number;
   nextProject?: { title?: string; slug?: string };
   sort?: number;
 };

@@ -37,6 +37,20 @@ export const projectType = defineType({
       type: 'string',
       validation: (rule) => rule.required(),
     }),
+    defineField({
+      name: 'pageType',
+      title: 'Detail page layout',
+      description: 'Choose the case study layout used for this project.',
+      type: 'string',
+      options: {
+        list: [
+          {title: 'Design project', value: 'design'},
+          {title: 'Web project', value: 'web'},
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'design',
+    }),
     defineField({name: 'role', type: 'string'}),
     defineField({
       name: 'year',
@@ -54,7 +68,7 @@ export const projectType = defineType({
     defineField({
       name: 'prototypeUrl',
       title: 'Figma prototype URL',
-      description: 'Paste a public Figma prototype or design URL to embed it on the project page.',
+      description: 'Optional public Figma prototype or design URL shown on the project page.',
       type: 'url',
       validation: (rule) => rule.uri({scheme: ['https']}),
     }),
@@ -88,15 +102,43 @@ export const projectType = defineType({
     }),
     defineField({
       name: 'devices',
+      title: 'Device mockups',
+      description: 'Device mockups count toward the 15 project-image limit.',
       type: 'array',
       of: [defineArrayMember({type: 'projectDevice'})],
+      validation: (rule) =>
+        rule.max(15).custom((devices, context) => {
+          const gallery = context.document?.gallery
+          const deviceCount = Array.isArray(devices) ? devices.length : 0
+          const galleryCount = Array.isArray(gallery) ? gallery.length : 0
+          return deviceCount + galleryCount <= 15 || 'A project can have at most 15 gallery and device images.'
+        }),
     }),
-    defineField({name: 'video', title: 'Main video', type: 'projectVideo'}),
-    defineField({name: 'shortVideo', title: 'Short-form video', type: 'projectVideo'}),
+    defineField({
+      name: 'video',
+      title: 'Main video',
+      description: 'First of up to two videos for this project.',
+      type: 'projectVideo',
+    }),
+    defineField({
+      name: 'shortVideo',
+      title: 'Short-form video',
+      description: 'Second optional video for this project.',
+      type: 'projectVideo',
+    }),
     defineField({
       name: 'gallery',
+      title: 'Project images',
+      description: 'Add up to 15 gallery and device images combined.',
       type: 'array',
       of: [defineArrayMember({type: 'projectGalleryItem'})],
+      validation: (rule) =>
+        rule.max(15).custom((gallery, context) => {
+          const devices = context.document?.devices
+          const galleryCount = Array.isArray(gallery) ? gallery.length : 0
+          const deviceCount = Array.isArray(devices) ? devices.length : 0
+          return galleryCount + deviceCount <= 15 || 'A project can have at most 15 gallery and device images.'
+        }),
     }),
     defineField({
       name: 'featured',

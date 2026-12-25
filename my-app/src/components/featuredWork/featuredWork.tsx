@@ -1,4 +1,4 @@
-"use client";
+﻿"use client";
 
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
@@ -114,7 +114,7 @@ export default function FeaturedWork({ projects }: { projects: ProjectIndexItem[
         }
       });
 
-      onTick = (_time: number, deltaMs = 16) => {
+      onTick = (_time?: number, deltaMs = 16) => {
         const dt = Math.min(0.05, deltaMs / 1000);
         const view = window.innerHeight;
         motions.forEach((motion) => {
@@ -246,9 +246,9 @@ export default function FeaturedWork({ projects }: { projects: ProjectIndexItem[
                   </div>
                   <div className={styles.cardFooter}>
                     <p className={styles.projectTags}>
-                      <span className={styles.srOnly}>{projectTags(project).join(" • ")}</span>
-                      <span aria-hidden="true" data-card-tags={projectTags(project).join(" • ")}>
-                        {projectTags(project).join(" • ")}
+                      <span className={styles.srOnly}>{projectTags(project).join(" â€¢ ")}</span>
+                      <span aria-hidden="true" data-card-tags={projectTags(project).join(" â€¢ ")}>
+                        {projectTags(project).join(" â€¢ ")}
                       </span>
                     </p>
                     <div className={styles.cardTitleRow}>
@@ -276,3 +276,4 @@ export default function FeaturedWork({ projects }: { projects: ProjectIndexItem[
     </section>
   );
 }
+

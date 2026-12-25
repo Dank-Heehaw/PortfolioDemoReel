@@ -33,6 +33,7 @@ export const PROJECT_BY_SLUG_QUERY = defineQuery(`
     "slug": slug.current,
     title,
     category,
+    pageType,
     role,
     year,
     designer,
@@ -45,11 +46,27 @@ export const PROJECT_BY_SLUG_QUERY = defineQuery(`
     "cover": cover.asset->url,
     "coverAlt": cover.alt,
     "hero": hero.asset->url,
+    "heroWidth": hero.asset->metadata.dimensions.width,
+    "heroHeight": hero.asset->metadata.dimensions.height,
     "heroAlt": hero.alt,
-    "devices": devices[]{_key, label, "src": image.asset->url, "alt": image.alt},
+    "devices": devices[0...15]{
+      _key,
+      label,
+      "src": image.asset->url,
+      "width": image.asset->metadata.dimensions.width,
+      "height": image.asset->metadata.dimensions.height,
+      "alt": image.alt
+    },
     video{src, label, "poster": poster.asset->url},
     shortVideo{src, label, "poster": poster.asset->url},
-    "gallery": gallery[]{_key, "src": image.asset->url, alt, layout},
+    "gallery": gallery[0...15]{
+      _key,
+      "src": image.asset->url,
+      "width": image.asset->metadata.dimensions.width,
+      "height": image.asset->metadata.dimensions.height,
+      alt,
+      layout
+    },
     "nextProject": nextProject->{title, "slug": slug.current}
   }
 `)

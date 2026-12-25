@@ -338,9 +338,12 @@ export default function NavElement({ open, onClose }: NavElementProps) {
       }
     } else {
       // Closing: reverse the reveals, then slide the panel away.
+      document.body.classList.add("is-menu-open");
+
       const finishClose = () => {
         menu.hidden = true;
         setClosedPose();
+        document.body.classList.remove("is-menu-open");
         timelineRef.current = null;
       };
 

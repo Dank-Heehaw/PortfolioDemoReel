@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import Image from "next/image";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { getProjects, getProjectBySlug } from "@/lib/projectData";
+import { DesignProjectPage, WebProjectPage } from "./projectViews";
 import styles from "./project.module.scss";
 
 type ProjectPageProps = {
@@ -51,36 +50,9 @@ async function ProjectContent({ params }: ProjectPageProps) {
   const project = await getProjectBySlug(slug);
   if (!project) notFound();
 
-  return (
-    <main className={styles.page}>
-      <div className={`pageContainer ${styles.inner}`}>
-        <Link href="/pages/projects" className={styles.back}>
-          <i className="ri-arrow-left-line" aria-hidden="true" />
-          Projects
-        </Link>
-        <p className={styles.meta}>
-          {project.category}
-          <span aria-hidden="true"> / </span>
-          <time dateTime={project.year}>{project.year}</time>
-        </p>
-        <h1 className={styles.title}>{project.title}</h1>
-        {project.hero ? (
-          <figure className={styles.hero}>
-            <Image
-              src={project.hero}
-              alt={project.heroAlt || ""}
-              fill
-              sizes="(max-width: 768px) 100vw, 90vw"
-              unoptimized
-            />
-          </figure>
-        ) : null}
-        {project.summary ? <p className={styles.summary}>{project.summary}</p> : null}
-        {project.body ? <p className={styles.body}>{project.body}</p> : null}
-        {project.contribution ? (
-          <p className={styles.contribution}>{project.contribution}</p>
-        ) : null}
-      </div>
-    </main>
+  return project.pageType === "web" ? (
+    <WebProjectPage project={project} />
+  ) : (
+    <DesignProjectPage project={project} />
   );
 }

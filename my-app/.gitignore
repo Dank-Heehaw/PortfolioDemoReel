@@ -1,0 +1,56 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build output
+.next/
+out/
+dist/
+
+# Debugging and error logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.BIN
+*.cab
+
+# Environment variables - keep only .env.local in git
+.env
+.env.*
+!/.env.local
+
+# OS and temp files
+Temp/
+tmp/
+.temp/
+.cache/
+
+# Temporary build directories
+.tmp-hero-preview/
+
+# Large hero assets (optional - remove if needed)
+public/assets/Hero Items.glb
+
+# Type checking
+*.tsbuildinfo

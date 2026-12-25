@@ -16,8 +16,8 @@
   // so this strip must not paint a bar across that slide.
   z-index: 59;
   height: var(--nav-height, 4.5rem);
-  background: var(--color-black);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: transparent;
+  border-bottom: 0;
   visibility: hidden;
   will-change: transform;
   pointer-events: none;
@@ -189,7 +189,7 @@
     }
   }
 
-  // Work drill-down: stay on dark panel — no white selection band
+  // Work drill-down: stay on dark panel - no white selection band
   &[data-menu-work].is-selecting {
     background: transparent;
     color: var(--color-white);

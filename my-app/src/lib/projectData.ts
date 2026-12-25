@@ -17,13 +17,18 @@ type SanityProject = Partial<ProjectIndexItem> & {
 function normalizeProject(raw: SanityProject, fallback?: ProjectIndexItem): ProjectIndexItem | null {
   const slug = typeof raw.slug === "string" ? raw.slug.trim() : fallback?.slug;
   if (!slug) return null;
+  const category = raw.category?.trim() || fallback?.category || "Other";
 
   return {
     ...fallback,
     ...raw,
     slug,
     title: raw.title?.trim() || fallback?.title || slug,
-    category: raw.category?.trim() || fallback?.category || "Other",
+    category,
+    pageType:
+      raw.pageType ??
+      fallback?.pageType ??
+      (category.toLowerCase().includes("web") ? "web" : "design"),
     tags: raw.tags ?? fallback?.tags,
     year: raw.year ? String(raw.year) : fallback?.year || "",
     featured: raw.featured ?? fallback?.featured ?? false,
@@ -92,7 +97,7 @@ export const getFeaturedProjects = cache(async function getFeaturedProjects() {
 export const getProjectBySlug = cache(async function getProjectBySlug(slug: string) {
   const localProject = PROJECT_INDEX.find((project) => project.slug === slug);
   if (!process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || !process.env.NEXT_PUBLIC_SANITY_DATASET) {
-    return localProject || null;
+    return localProject ? normalizeProject(localProject) : null;
   }
 
   const { client } = await import("@/sanity/lib/client");
@@ -100,5 +105,6 @@ export const getProjectBySlug = cache(async function getProjectBySlug(slug: stri
     PROJECT_BY_SLUG_QUERY,
     { slug },
   );
-  return sanityProject ? normalizeProject(sanityProject, localProject) : localProject || null;
+  if (sanityProject) return normalizeProject(sanityProject, localProject);
+  return localProject ? normalizeProject(localProject) : null;
 });
