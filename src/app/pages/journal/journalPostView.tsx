@@ -3,6 +3,7 @@ import { getJournalPosts, journalPostPath, type JournalPost } from "@/lib/journa
 import { PortableText, type PortableTextComponents } from "next-sanity";
 import Link from "next/link";
 import SlideLabelLink from "@/components/slideLabel/slideLabel";
+import JournalLinkPreview from "./journalLinkPreview";
 
 function Container({
   className = "",
@@ -242,6 +243,7 @@ export async function JournalPostView({ post }: { post: JournalPost }) {
           ) : null}
           {renderGallery(gallery)}
           <ArticleRelatedLinks post={post} />
+          <JournalLinkPreview />
         </article>
       </Container>
     </div>

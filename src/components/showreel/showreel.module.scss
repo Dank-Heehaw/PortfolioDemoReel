@@ -61,16 +61,16 @@
 }
 
 .stage {
-  display: grid;
+  position: relative;
   width: 100%;
   min-height: 100svh;
-  justify-items: end;
-  align-items: start;
   padding: clamp(30px, 4vw, 50px) 0;
 }
 
 .frame {
-  position: relative;
+  position: absolute;
+  top: clamp(30px, 4vw, 50px);
+  right: 0;
   width: min(58vw, 34rem);
   height: min(34vw, 19.2rem);
   overflow: hidden;
@@ -90,35 +90,6 @@
   height: 100%;
   border: 0;
   background: #111111;
-}
-
-.controls {
-  position: absolute;
-  z-index: 1;
-  right: 1rem;
-  bottom: 1rem;
-  display: flex;
-  gap: 0.5rem;
-}
-
-.controls button {
-  min-height: 2.3rem;
-  padding: 0.4rem 0.9rem;
-  border: 0;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.92);
-  color: #111111;
-  font: inherit;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
-
-  &:focus-visible {
-    outline: 2px solid var(--color-orange);
-    outline-offset: 3px;
-  }
 }
 
 @media (max-width: 700px) {

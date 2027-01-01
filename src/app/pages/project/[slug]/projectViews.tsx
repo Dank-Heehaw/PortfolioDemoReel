@@ -12,22 +12,24 @@ type ProjectGalleryImage = NonNullable<ProjectIndexItem["gallery"]>[number];
 
 function ProjectHeader({ project }: ProjectViewProps) {
   return (
-    <header className={styles.header}>
-      <SlideLabelLink
-        href="/pages/projects"
-        direction="left"
-        className={styles.back}
-        inline
-        reserve
-      >
-        Projects
-      </SlideLabelLink>
-      <div className={styles.heading}>
+    <>
+      <div className={styles.topLine}>
+        <SlideLabelLink
+          href="/pages/projects"
+          direction="left"
+          className={styles.back}
+          inline
+          reserve
+        >
+          Projects
+        </SlideLabelLink>
         <p className={styles.meta}>
           <span>{project.category || "Project"}</span>
           <span aria-hidden="true">/</span>
           <time dateTime={project.year}>{project.year}</time>
         </p>
+      </div>
+      <div className={styles.heading}>
         <h1 className={styles.title}>{project.title}</h1>
         {project.tags?.length ? (
           <ul className={styles.tags} aria-label="Project tags">
@@ -37,7 +39,7 @@ function ProjectHeader({ project }: ProjectViewProps) {
           </ul>
         ) : null}
       </div>
-    </header>
+    </>
   );
 }
 
