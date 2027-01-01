@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { getJournalPosts, journalPostPath, type JournalPost } from "@/lib/journal";
 import { PortableText, type PortableTextComponents } from "next-sanity";
 import Link from "next/link";
+import SlideLabelLink from "@/components/slideLabel/slideLabel";
 
 function Container({
   className = "",
@@ -182,9 +183,14 @@ export async function JournalPostView({ post }: { post: JournalPost }) {
       <Container className="container--article">
         <article className="archive-article archive-article--editorial">
           <div className="archive-article__toolbar" data-reveal>
-            <Link className="archive-article__back-link" href="/pages/journal">
-              ← Journal
-            </Link>
+            <SlideLabelLink
+              className="archive-article__back-link"
+              direction="left"
+              href="/pages/journal"
+              reserve
+            >
+              Journal
+            </SlideLabelLink>
             <time {...(post.dateISO ? { dateTime: post.dateISO } : {})}>{dateText}</time>
           </div>
 

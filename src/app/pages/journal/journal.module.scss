@@ -303,34 +303,33 @@ html:global(.has-custom-cursor) :global(.site-page--archive) :global(.archive-ca
   }
 }
 :global(.archive-article__back-link) {
-  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.8rem;
+  padding: 0.7rem 2.1rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--color-slate);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1;
   text-decoration: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  :global(.archive-article__back-link):hover {
-    background-image: linear-gradient(90deg, var(--orange) 0%, var(--orange) 42%, var(--ink) 58%, var(--ink) 100%);
-    background-size: 240% 100%;
-    background-position: 100% 0;
-    background-repeat: no-repeat;
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    animation: archive-back-link-sweep 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  text-transform: uppercase;
+  transition:
+    background-color 0.35s ease,
+    color 0.35s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--orange);
+    color: var(--ink);
   }
-}
-@media (hover: none), (pointer: coarse) {
-  :global(.archive-article__back-link):hover {
-    color: var(--orange);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  :global(.archive-article__back-link):hover {
-    animation: none;
-    background: none;
-    -webkit-background-clip: unset;
-    background-clip: unset;
-    -webkit-text-fill-color: unset;
-    color: var(--orange);
+
+  &:focus-visible {
+    outline: 2px solid var(--orange);
+    outline-offset: 4px;
   }
 }
 

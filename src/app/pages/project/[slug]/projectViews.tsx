@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ProjectIndexItem } from "@/lib/projectindex";
+import SlideLabelLink from "@/components/slideLabel/slideLabel";
 import styles from "./project.module.scss";
 
 type ProjectViewProps = {
@@ -11,25 +12,31 @@ type ProjectGalleryImage = NonNullable<ProjectIndexItem["gallery"]>[number];
 
 function ProjectHeader({ project }: ProjectViewProps) {
   return (
-    <>
-      <Link href="/pages/projects" className={styles.back}>
-        <i className="ri-arrow-left-line" aria-hidden="true" />
+    <header className={styles.header}>
+      <SlideLabelLink
+        href="/pages/projects"
+        direction="left"
+        className={styles.back}
+        reserve
+      >
         Projects
-      </Link>
-      <p className={styles.meta}>
-        {project.category}
-        <span aria-hidden="true"> / </span>
-        <time dateTime={project.year}>{project.year}</time>
-      </p>
-      <h1 className={styles.title}>{project.title}</h1>
-      {project.tags?.length ? (
-        <ul className={styles.tags} aria-label="Project tags">
-          {project.tags.slice(0, 3).map((tag, index) => (
-            <li key={`${tag}-${index}`}>{tag}</li>
-          ))}
-        </ul>
-      ) : null}
-    </>
+      </SlideLabelLink>
+      <div className={styles.heading}>
+        <p className={styles.meta}>
+          <span>{project.category || "Project"}</span>
+          <span aria-hidden="true">/</span>
+          <time dateTime={project.year}>{project.year}</time>
+        </p>
+        <h1 className={styles.title}>{project.title}</h1>
+        {project.tags?.length ? (
+          <ul className={styles.tags} aria-label="Project tags">
+            {project.tags.slice(0, 3).map((tag, index) => (
+              <li key={`${tag}-${index}`}>{tag}</li>
+            ))}
+          </ul>
+        ) : null}
+      </div>
+    </header>
   );
 }
 

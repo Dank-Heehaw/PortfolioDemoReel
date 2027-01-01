@@ -22,31 +22,6 @@ function ArtworkLayers({ mark, number }: { mark: string; number: string }) {
   );
 }
 
-function RevealText({ text, variant }: { text: string; variant: "title" | "label" }) {
-  return (
-    <span className={variant === "title" ? styles.titleShift : styles.revealText} aria-hidden="true">
-      {Array.from(text).map((char, index) =>
-        char === " " ? (
-          <span className={styles.letterSpace} key={`${char}-${index}`} />
-        ) : (
-          <span className={styles.letter} key={`${char}-${index}`}>
-            <span
-              className={styles.letterCol}
-              data-reveal-letter
-              {...(variant === "title" ? { "data-title-letter": "" } : { "data-label-letter": "" })}
-            >
-              <span>{char}</span>
-              <span>{char}</span>
-              <span>{char}</span>
-              <span>{char}</span>
-            </span>
-          </span>
-        ),
-      )}
-    </span>
-  );
-}
-
 export default function FeaturedWork({ projects }: { projects: ProjectIndexItem[] }) {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -246,9 +221,9 @@ export default function FeaturedWork({ projects }: { projects: ProjectIndexItem[
                   </div>
                   <div className={styles.cardFooter}>
                     <p className={styles.projectTags}>
-                      <span className={styles.srOnly}>{projectTags(project).join(" â€¢ ")}</span>
-                      <span aria-hidden="true" data-card-tags={projectTags(project).join(" â€¢ ")}>
-                        {projectTags(project).join(" â€¢ ")}
+                      <span className={styles.srOnly}>{projectTags(project).join(" · ")}</span>
+                      <span aria-hidden="true" data-card-tags={projectTags(project).join(" · ")}>
+                        {projectTags(project).join(" · ")}
                       </span>
                     </p>
                     <div className={styles.cardTitleRow}>
@@ -256,8 +231,7 @@ export default function FeaturedWork({ projects }: { projects: ProjectIndexItem[
                         <i className="ri-arrow-right-line" data-title-arrow />
                       </span>
                       <h3 className={styles.projectTitle}>
-                        <span className={styles.srOnly}>{project.title}</span>
-                        <RevealText text={project.title} variant="title" />
+                        <span className={styles.titleShift}>{project.title}</span>
                       </h3>
                     </div>
                   </div>

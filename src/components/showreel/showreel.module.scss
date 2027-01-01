@@ -51,9 +51,12 @@
 
 .stage {
   display: grid;
+  width: min(calc(100% - var(--page-gutter) * 2), var(--page-max-width));
   min-height: 100svh;
-  place-items: center;
-  padding: clamp(30px, 4vw, 50px) max(5vw, 40px);
+  margin-inline: auto;
+  justify-items: end;
+  align-items: center;
+  padding: clamp(30px, 4vw, 50px) 0;
 }
 
 .frame {
@@ -67,8 +70,8 @@
 }
 
 .frameExpanded {
-  width: calc(20vw);
-  height: calc(80svh);
+  width: 100%;
+  height: min(86svh, 52rem);
 }
 
 .video {
@@ -109,6 +112,10 @@
 }
 
 @media (max-width: 700px) {
+  .stage {
+    min-height: 88svh;
+  }
+
   .frame {
     width: min(82vw, 22rem);
     height: min(52vw, 14rem);

@@ -34,9 +34,18 @@ declare global {
   }
 }
 
-function reelFrameSize(expanded: boolean) {
-  const width = window.innerWidth;
-  const height = window.innerHeight;
+function reelFrameSize(frame: HTMLDivElement, expanded: boolean) {
+  const stage = frame.parentElement;
+  if (!stage) {
+    return {
+      width: Math.min(window.innerWidth * 0.58, 544),
+      height: Math.min(window.innerWidth * 0.34, 307),
+      borderRadius: 18,
+    };
+  }
+
+  const width = stage.clientWidth;
+  const height = stage.clientHeight;
   const narrow = width <= 700;
 
   if (!expanded) {
@@ -47,11 +56,9 @@ function reelFrameSize(expanded: boolean) {
     };
   }
 
-  const padX = Math.max(width * 0.05, 40);
-  const padY = Math.min(50, Math.max(30, width * 0.04));
   return {
-    width: width - padX * 2,
-    height: height - padY * 2,
+    width,
+    height: Math.min(height, window.innerHeight * 0.86),
     borderRadius: 18,
   };
 }
@@ -161,13 +168,13 @@ export default function Showreel() {
       expand.fromTo(
         frame,
         {
-          width: () => reelFrameSize(false).width,
-          height: () => reelFrameSize(false).height,
-          borderRadius: () => reelFrameSize(false).borderRadius,
+          width: () => reelFrameSize(frame, false).width,
+          height: () => reelFrameSize(frame, false).height,
+          borderRadius: () => reelFrameSize(frame, false).borderRadius,
         },
         {
-          width: () => reelFrameSize(true).width,
-          height: () => reelFrameSize(true).height,
+          width: () => reelFrameSize(frame, true).width,
+          height: () => reelFrameSize(frame, true).height,
           borderRadius: 18,
           ease: "none",
         },
