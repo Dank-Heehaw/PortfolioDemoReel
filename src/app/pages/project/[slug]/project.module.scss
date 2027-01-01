@@ -374,14 +374,15 @@
   text-transform: uppercase;
 }
 
-.projectLinkArrow {
-  font-size: 1.35rem;
-  transition: transform 180ms ease;
-
-  a:hover &,
-  a:focus-visible & {
-    transform: translate(0.15rem, -0.15rem);
-  }
+.projectLinkMeta {
+  margin-left: auto;
+  color: rgba(242, 242, 242, 0.46);
+  font-size: 0.65rem;
+  font-weight: $font-weight-bold;
+  letter-spacing: 0.1em;
+  text-align: right;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
 @media (max-width: 700px) {

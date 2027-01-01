@@ -8,7 +8,11 @@ import styles from "./showreel.module.scss";
 const REEL_ID = "Ixg0IMhHfHA";
 const REEL_EMBED = `https://www.youtube-nocookie.com/embed/${REEL_ID}?controls=1&modestbranding=1&playsinline=1&rel=0`;
 
-function reelFrameSize(frame: HTMLDivElement, expanded: boolean) {
+function reelFrameSize(
+  frame: HTMLDivElement,
+  expanded: boolean,
+  layoutOverride?: HTMLElement | null,
+) {
   const stage = frame.parentElement;
   if (!stage) {
     return {
@@ -18,7 +22,7 @@ function reelFrameSize(frame: HTMLDivElement, expanded: boolean) {
     };
   }
 
-  const layout = stage.parentElement;
+  const layout = layoutOverride || stage.parentElement;
   const width = stage.clientWidth;
   const height = stage.clientHeight;
   const narrow = width <= 700;
@@ -32,7 +36,7 @@ function reelFrameSize(frame: HTMLDivElement, expanded: boolean) {
   }
 
   return {
-    width: layout?.clientWidth || width,
+    width: Math.min(layout?.clientWidth || width, 672),
     height: Math.min(height, window.innerHeight * 0.86),
     borderRadius: 18,
   };
@@ -51,9 +55,40 @@ export default function Showreel() {
     const frame = frameRef.current;
     const copy = copyRef.current;
     if (!section || !stage || !frame || !copy) return;
-
+    const layout = stage.parentElement;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     gsap.registerPlugin(ScrollTrigger);
+
+    const initialSize = reelFrameSize(frame, false, layout);
+    const expandedSize = reelFrameSize(frame, true, layout);
+    const sectionTop = section.offsetTop;
+    let frameUpdateFrame = 0;
+    let frameUpdateTimeout = 0;
+    let frameUpdateInterval = 0;
+    const updateFrameSize = () => {
+      frameUpdateFrame = 0;
+      const progress = Math.min(
+        1,
+        Math.max(0, (window.scrollY - sectionTop) / window.innerHeight),
+      );
+      const expandProgress = Math.min(1, progress / 0.55);
+      const width = initialSize.width + (expandedSize.width - initialSize.width) * expandProgress;
+      const height =
+        initialSize.height + (expandedSize.height - initialSize.height) * expandProgress;
+      frame.style.width = `${width}px`;
+      frame.style.height = `${height}px`;
+      frame.style.borderRadius = `${initialSize.borderRadius + (expandedSize.borderRadius - initialSize.borderRadius) * expandProgress}px`;
+    };
+    const queueFrameUpdate = () => {
+      if (frameUpdateFrame) cancelAnimationFrame(frameUpdateFrame);
+      frameUpdateFrame = requestAnimationFrame(updateFrameSize);
+      window.clearTimeout(frameUpdateTimeout);
+      frameUpdateTimeout = window.setTimeout(updateFrameSize, 50);
+    };
+    window.addEventListener("scroll", queueFrameUpdate, { passive: true });
+    window.addEventListener("resize", queueFrameUpdate);
+    frameUpdateInterval = window.setInterval(updateFrameSize, 16);
+    updateFrameSize();
 
     const words = copy.querySelectorAll<HTMLElement>("[data-reel-word]");
     if (reducedMotion) {
@@ -82,29 +117,54 @@ export default function Showreel() {
         scrollTrigger: {
           trigger: stage,
           start: "top top",
-          end: "+=70%",
+          end: "+=100%",
           scrub: 0.65,
+          pin: stage,
+          anticipatePin: 1,
           invalidateOnRefresh: true,
+        },
+      });
+
+      ScrollTrigger.create({
+        trigger: stage,
+        start: "top top",
+        end: "+=100%",
+        onUpdate: (trigger) => {
+          if (trigger.progress < 0.68) return;
+          const expanded = reelFrameSize(frame, true, layout);
+          gsap.set(frame, {
+            width: expanded.width,
+            height: expanded.height,
+            borderRadius: expanded.borderRadius,
+          });
         },
       });
 
       expand.fromTo(
         frame,
         {
-          width: () => reelFrameSize(frame, false).width,
-          height: () => reelFrameSize(frame, false).height,
-          borderRadius: () => reelFrameSize(frame, false).borderRadius,
+          width: () => reelFrameSize(frame, false, layout).width,
+          height: () => reelFrameSize(frame, false, layout).height,
+          borderRadius: () => reelFrameSize(frame, false, layout).borderRadius,
         },
         {
-          width: () => reelFrameSize(frame, true).width,
-          height: () => reelFrameSize(frame, true).height,
+          width: () => reelFrameSize(frame, true, layout).width,
+          height: () => reelFrameSize(frame, true, layout).height,
           borderRadius: 18,
+          duration: 0.7,
           ease: "none",
         },
       );
     }, section);
 
-    return () => ctx.revert();
+    return () => {
+      window.removeEventListener("scroll", queueFrameUpdate);
+      window.removeEventListener("resize", queueFrameUpdate);
+      if (frameUpdateFrame) cancelAnimationFrame(frameUpdateFrame);
+      window.clearTimeout(frameUpdateTimeout);
+      window.clearInterval(frameUpdateInterval);
+      ctx.revert();
+    };
   }, []);
 
   return (

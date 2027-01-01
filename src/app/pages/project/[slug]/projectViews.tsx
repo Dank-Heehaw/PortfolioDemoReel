@@ -236,7 +236,6 @@ function ProjectLinks({ project }: ProjectViewProps) {
         <a href={project.prototypeUrl} target="_blank" rel="noreferrer">
           <span className={styles.projectLinkLabel}>Prototype</span>
           <span className={styles.projectLinkTitle}>View Figma prototype</span>
-          <i className={`ri-arrow-up-right-line ${styles.projectLinkArrow}`} aria-hidden="true" />
         </a>
       ) : null}
       {project.nextProject?.slug ? (
@@ -245,7 +244,10 @@ function ProjectLinks({ project }: ProjectViewProps) {
           <span className={styles.projectLinkTitle}>
             {project.nextProject.title || project.nextProject.slug}
           </span>
-          <i className={`ri-arrow-right-line ${styles.projectLinkArrow}`} aria-hidden="true" />
+          <span className={styles.projectLinkMeta}>
+            {project.nextProject.category || "Project"}
+            {project.nextProject.year ? ` / ${project.nextProject.year}` : ""}
+          </span>
         </Link>
       ) : null}
     </nav>

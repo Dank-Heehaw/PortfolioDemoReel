@@ -46,7 +46,13 @@ export type ProjectIndexItem = {
   }>;
   heroWidth?: number;
   heroHeight?: number;
-  nextProject?: { title?: string; slug?: string };
+  nextProject?: {
+    title?: string;
+    slug?: string;
+    category?: string;
+    pageType?: "design" | "web";
+    year?: string;
+  };
   sort?: number;
 };
 
