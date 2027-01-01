@@ -17,6 +17,39 @@
       opacity: 0;
     }
   }
+
+  .inline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+
+    .arrow {
+      position: static;
+      opacity: 1;
+      transform: none;
+    }
+
+    .label {
+      position: static;
+      transform: none;
+    }
+
+    .dot {
+      display: none;
+    }
+
+    &:hover,
+    &:focus-visible {
+      .arrow {
+        transform: translateX(0);
+      }
+
+      .label {
+        transform: none;
+      }
+    }
+  }
 }
 
 .arrow {

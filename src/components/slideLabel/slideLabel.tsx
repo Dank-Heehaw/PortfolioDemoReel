@@ -7,6 +7,7 @@ type SlideLabelLinkProps = {
   className?: string;
   children: ReactNode;
   direction?: "left" | "right";
+  inline?: boolean;
   /** Plain anchor. Use for in-page hashes so the header link stays a native `<a>`. */
   native?: boolean;
   /** In-flow copy of the label so the pill can size to its text. */
@@ -18,10 +19,15 @@ export default function SlideLabelLink({
   className,
   children,
   direction = "right",
+  inline = false,
   native = false,
   reserve = false,
 }: SlideLabelLinkProps) {
-  const classes = className ? `${styles.root} ${className}` : styles.root;
+  const classes = [
+    styles.root,
+    inline ? styles.inline : "",
+    className || "",
+  ].filter(Boolean).join(" ");
   const content = (
     <>
       <span

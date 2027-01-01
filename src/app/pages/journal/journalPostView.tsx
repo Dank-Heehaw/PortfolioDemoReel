@@ -187,6 +187,7 @@ export async function JournalPostView({ post }: { post: JournalPost }) {
               className="archive-article__back-link"
               direction="left"
               href="/pages/journal"
+              inline
               reserve
             >
               Journal

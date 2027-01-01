@@ -7,8 +7,9 @@
 }
 
 .copy {
-  width: min(calc(100% - var(--page-gutter) * 2), var(--page-max-width));
-  margin: 0 auto clamp(2.5rem, 6vh, 4rem);
+  min-width: 0;
+  align-self: start;
+  margin-top: clamp(30px, 4vw, 50px);
 }
 
 .kicker {
@@ -42,18 +43,27 @@
 }
 
 .lead {
-  max-width: 28rem;
+  max-width: 25rem;
   margin-top: 1.25rem;
   color: rgba(17, 17, 17, 0.68);
   font-size: 1rem;
   line-height: 1.5;
 }
 
-.stage {
+.layout {
   display: grid;
   width: min(calc(100% - var(--page-gutter) * 2), var(--page-max-width));
-  min-height: 100svh;
+  grid-template-columns: minmax(0, 0.82fr) minmax(22rem, 1.18fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
   margin-inline: auto;
+  overflow: clip;
+}
+
+.stage {
+  display: grid;
+  width: 100%;
+  min-height: 100svh;
   justify-items: end;
   align-items: center;
   padding: clamp(30px, 4vw, 50px) 0;
@@ -112,6 +122,11 @@
 }
 
 @media (max-width: 700px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
   .stage {
     min-height: 88svh;
   }

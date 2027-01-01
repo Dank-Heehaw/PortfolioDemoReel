@@ -157,10 +157,8 @@ export default function Showreel() {
         scrollTrigger: {
           trigger: stage,
           start: "top top",
-          end: "+=140%",
+          end: "+=70%",
           scrub: 0.65,
-          pin: stage,
-          anticipatePin: 1,
           invalidateOnRefresh: true,
         },
       });
@@ -210,37 +208,39 @@ export default function Showreel() {
 
   return (
     <section className={styles.reel} id="showreel" aria-labelledby="showreel-title" ref={sectionRef}>
-      <div className={styles.copy} ref={copyRef}>
-        <h2 className={styles.title} id="showreel-title">
-          {"Turning simple ideas into  interactive digital experiences.".split(" ").map((word) => (
-            <span className={styles.wordMask} key={word}>
-              <span data-reel-word>{word}</span>
-            </span>
-          ))}
-        </h2>
-        <p className={styles.lead}>
-          I don’t just make good-looking websites. I combine motion design, user experience, and a sprinkle of 3D to create immersive brand experiences and campaigns that capture attention, encourage interaction, and drive conversion.
-        </p>
-      </div>
+      <div className={styles.layout}>
+        <div className={styles.copy} ref={copyRef}>
+          <h2 className={styles.title} id="showreel-title">
+            {"Turning simple ideas into interactive digital experiences.".split(" ").map((word, index) => (
+              <span className={styles.wordMask} key={`${word}-${index}`}>
+                <span data-reel-word>{word}</span>
+              </span>
+            ))}
+          </h2>
+          <p className={styles.lead}>
+            I don’t just make good-looking websites. I combine motion design, user experience, and a sprinkle of 3D to create immersive brand experiences and campaigns that capture attention, encourage interaction, and drive conversion.
+          </p>
+        </div>
 
-      <div className={styles.stage} ref={stageRef}>
-        <div className={styles.frame} ref={frameRef}>
-          <iframe
-            ref={iframeRef}
-            className={styles.video}
-            src={REEL_EMBED}
-            title="Portfolio showreel"
-            allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowFullScreen
-          />
+        <div className={styles.stage} ref={stageRef}>
+          <div className={styles.frame} ref={frameRef}>
+            <iframe
+              ref={iframeRef}
+              className={styles.video}
+              src={REEL_EMBED}
+              title="Portfolio showreel"
+              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+            />
 
-          <div className={styles.controls}>
-            <button type="button" onClick={togglePlayback} aria-pressed={playing}>
-              {playing ? "Pause" : "Play"}
-            </button>
-            <button type="button" onClick={toggleMute} aria-pressed={!muted}>
-              {muted ? "Unmute" : "Mute"}
-            </button>
+            <div className={styles.controls}>
+              <button type="button" onClick={togglePlayback} aria-pressed={playing}>
+                {playing ? "Pause" : "Play"}
+              </button>
+              <button type="button" onClick={toggleMute} aria-pressed={!muted}>
+                {muted ? "Unmute" : "Mute"}
+              </button>
+            </div>
           </div>
         </div>
       </div>

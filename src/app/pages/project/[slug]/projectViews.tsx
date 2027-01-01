@@ -17,6 +17,7 @@ function ProjectHeader({ project }: ProjectViewProps) {
         href="/pages/projects"
         direction="left"
         className={styles.back}
+        inline
         reserve
       >
         Projects
@@ -40,11 +41,22 @@ function ProjectHeader({ project }: ProjectViewProps) {
   );
 }
 
-function ProjectHero({ project }: ProjectViewProps) {
+function ProjectHero({
+  project,
+  webPreview = false,
+}: ProjectViewProps & { webPreview?: boolean }) {
   if (!project.hero) return null;
 
   return (
     <figure className={styles.hero}>
+      {webPreview ? (
+        <div className={styles.browserBar} aria-hidden="true">
+          <span />
+          <span />
+          <span />
+          <span className={styles.browserAddress}>Project preview</span>
+        </div>
+      ) : null}
       <Image
         src={project.hero}
         alt={project.heroAlt || `${project.title} project preview`}
@@ -262,7 +274,7 @@ export function WebProjectPage({ project }: ProjectViewProps) {
     <main className={`${styles.page} ${styles.webPage}`}>
       <div className={`pageContainer ${styles.inner}`}>
         <ProjectHeader project={project} />
-        <ProjectHero project={project} />
+        <ProjectHero project={project} webPreview />
         <div className={styles.webOverview}>
           <div className={styles.webLead}>
             {project.summary ? <p className={styles.summary}>{project.summary}</p> : null}
