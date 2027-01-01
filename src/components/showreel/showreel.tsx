@@ -25,7 +25,7 @@ export default function Showreel() {
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const initialSize = () => ({
       width: Math.min(Math.max(stage.clientWidth * 0.58, 280), 544),
-      height: Math.min(window.innerHeight * 0.34, 307),
+      height: Math.min(Math.max(stage.clientWidth * 0.58, 280), 544) * (9 / 16),
     });
     const expandedSize = () => ({
       width: layout.clientWidth,

@@ -9,7 +9,7 @@
 .copy {
   min-width: 0;
   align-self: start;
-  padding-top: clamp(30px, 4vw, 50px);
+  padding-top: calc(var(--nav-height, 4.5rem) + 1rem);
 }
 
 .kicker {
