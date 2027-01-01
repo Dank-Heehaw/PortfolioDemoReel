@@ -128,7 +128,6 @@ function ProjectGallery({ project }: ProjectViewProps) {
 
   return (
     <section className={styles.mediaSection} aria-label="Project images">
-      <h2 className={styles.sectionTitle}>Selected work</h2>
       <div className={styles.gallery}>
         {images.map((image) => (
           <figure

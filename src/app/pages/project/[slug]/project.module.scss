@@ -262,14 +262,6 @@
   margin-top: clamp(4rem, 9vw, 8rem);
 }
 
-.sectionTitle {
-  margin: 0 0 1.75rem;
-  color: var(--color-white);
-  font-family: $font-body;
-  font-size: clamp(1.1rem, 2vw, 1.5rem);
-  font-weight: $font-weight-bold;
-}
-
 .gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -362,7 +354,6 @@
   font-size: 0.65rem;
   font-weight: $font-weight-bold;
   letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 .projectLinkTitle {
@@ -371,7 +362,6 @@
   font-weight: $font-weight-bold;
   letter-spacing: -0.03em;
   line-height: 1.05;
-  text-transform: uppercase;
 }
 
 .projectLinkMeta {
@@ -381,7 +371,6 @@
   font-weight: $font-weight-bold;
   letter-spacing: 0.1em;
   text-align: right;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
