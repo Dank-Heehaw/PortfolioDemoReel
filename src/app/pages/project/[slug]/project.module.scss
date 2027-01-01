@@ -328,35 +328,65 @@
 
 .projectLinks {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
+  flex-direction: column;
   margin-top: clamp(3rem, 6vw, 5rem);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
 
   a {
-    display: inline-flex;
-    min-height: 2.8rem;
+    display: grid;
+    grid-template-columns: minmax(7rem, 0.22fr) minmax(0, 1fr) auto;
     align-items: center;
-    gap: 0.65rem;
-    padding: 0.7rem 1rem;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 999px;
+    gap: clamp(0.75rem, 2vw, 1.5rem);
+    min-height: 4.25rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
     color: var(--color-white);
     font-family: $font-body;
-    font-size: $font-size-small-label;
-    font-weight: $font-weight-bold;
     text-decoration: none;
-    transition: border-color 180ms ease, color 180ms ease;
+    transition: color 180ms ease;
 
     &:hover,
     &:focus-visible {
-      border-color: var(--project-accent, var(--color-orange));
       color: var(--project-accent, var(--color-orange));
     }
 
     &:focus-visible {
       outline: 2px solid var(--project-accent, var(--color-orange));
-      outline-offset: 3px;
+      outline-offset: 5px;
     }
+  }
+}
+
+.projectLinkLabel {
+  color: rgba(242, 242, 242, 0.46);
+  font-size: 0.65rem;
+  font-weight: $font-weight-bold;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.projectLinkTitle {
+  min-width: 0;
+  font-size: clamp(1.35rem, 2.8vw, 2.2rem);
+  font-weight: $font-weight-bold;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+.projectLinkArrow {
+  font-size: 1.35rem;
+  transition: transform 180ms ease;
+
+  a:hover &,
+  a:focus-visible & {
+    transform: translate(0.15rem, -0.15rem);
+  }
+}
+
+@media (max-width: 700px) {
+  .projectLinks a {
+    grid-template-columns: 6.5rem minmax(0, 1fr) auto;
   }
 }
 

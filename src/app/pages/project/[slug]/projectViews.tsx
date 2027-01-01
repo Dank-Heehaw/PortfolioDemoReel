@@ -234,14 +234,18 @@ function ProjectLinks({ project }: ProjectViewProps) {
     <nav className={styles.projectLinks} aria-label="Project links">
       {project.prototypeUrl ? (
         <a href={project.prototypeUrl} target="_blank" rel="noreferrer">
-          View Figma prototype
-          <i className="ri-arrow-up-right-line" aria-hidden="true" />
+          <span className={styles.projectLinkLabel}>Prototype</span>
+          <span className={styles.projectLinkTitle}>View Figma prototype</span>
+          <i className={`ri-arrow-up-right-line ${styles.projectLinkArrow}`} aria-hidden="true" />
         </a>
       ) : null}
       {project.nextProject?.slug ? (
         <Link href={`/pages/project/${project.nextProject.slug}`}>
-          Next project: {project.nextProject.title || project.nextProject.slug}
-          <i className="ri-arrow-right-line" aria-hidden="true" />
+          <span className={styles.projectLinkLabel}>Next project</span>
+          <span className={styles.projectLinkTitle}>
+            {project.nextProject.title || project.nextProject.slug}
+          </span>
+          <i className={`ri-arrow-right-line ${styles.projectLinkArrow}`} aria-hidden="true" />
         </Link>
       ) : null}
     </nav>
