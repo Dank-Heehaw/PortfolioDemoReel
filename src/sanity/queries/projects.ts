@@ -67,6 +67,6 @@ export const PROJECT_BY_SLUG_QUERY = defineQuery(`
       alt,
       layout
     },
-    "nextProject": nextProject->{title, "slug": slug.current, category, pageType, year}
+    "nextProject": nextProject->{title, "slug": slug.current, category, pageType, year, "cover": cover.asset->url}
   }
 `)

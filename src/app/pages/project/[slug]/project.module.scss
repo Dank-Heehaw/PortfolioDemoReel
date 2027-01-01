@@ -385,6 +385,36 @@
   white-space: nowrap;
 }
 
+.projectLinkPreview {
+  position: fixed;
+  top: 50%;
+  left: 72%;
+  z-index: 10010;
+  width: 250px;
+  height: 150px;
+  overflow: hidden;
+  border-radius: 1.15rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.84);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.projectLinks a:hover .projectLinkPreview,
+.projectLinks a:focus-visible .projectLinkPreview {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
 @media (max-width: 700px) {
   .projectLinks a {
     grid-template-columns: 6.5rem minmax(0, 1fr) auto;

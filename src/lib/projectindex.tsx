@@ -52,6 +52,7 @@ export type ProjectIndexItem = {
     category?: string;
     pageType?: "design" | "web";
     year?: string;
+    cover?: string;
   };
   sort?: number;
 };
