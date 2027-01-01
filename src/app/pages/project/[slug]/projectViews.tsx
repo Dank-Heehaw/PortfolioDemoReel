@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ProjectIndexItem } from "@/lib/projectindex";
 import SlideLabelLink from "@/components/slideLabel/slideLabel";
 import styles from "./project.module.scss";
+import ProjectNextLink from "./projectNextLink";
 
 type ProjectViewProps = {
   project: ProjectIndexItem;
@@ -239,31 +240,13 @@ function ProjectLinks({ project }: ProjectViewProps) {
         </a>
       ) : null}
       {project.nextProject?.slug ? (
-        <Link
-          href={`/pages/project/${project.nextProject.slug}`}
-          data-project-preview-link
-          data-preview-image={project.nextProject.cover}
-        >
-          <span className={styles.projectLinkLabel}>Next project</span>
-          <span className={styles.projectLinkTitle} data-project-link-title>
-            {project.nextProject.title || project.nextProject.slug}
-          </span>
-          <span className={styles.projectLinkMeta}>
-            {project.nextProject.category || "Project"}
-            {project.nextProject.year ? ` / ${project.nextProject.year}` : ""}
-          </span>
-          {project.nextProject.cover ? (
-            <span className={styles.projectLinkPreview} aria-hidden="true">
-              <img
-                src={project.nextProject.cover}
-                alt=""
-                width={250}
-                height={150}
-                loading="eager"
-              />
-            </span>
-          ) : null}
-        </Link>
+        <ProjectNextLink
+          slug={project.nextProject.slug}
+          title={project.nextProject.title || project.nextProject.slug}
+          category={project.nextProject.category}
+          year={project.nextProject.year}
+          cover={project.nextProject.cover}
+        />
       ) : null}
     </nav>
   );
