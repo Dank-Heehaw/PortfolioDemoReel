@@ -229,8 +229,9 @@
 
 .pageLabel {
   margin-top: 1.4rem;
-  font-size: 2.25rem;
+  font-size: clamp(1.7rem, 4vw, 2.25rem);
   line-height: 1;
+  text-transform: uppercase;
 }
 
 .nextPageLink {

@@ -1,5 +1,9 @@
+"use client";
+
 import styles from "./siteFooter.module.scss";
 import FooterTextReveal from "./footerTextReveal";
+import { usePathname } from "next/navigation";
+import { NAV_LINKS, normalizePath } from "@/lib/navLinks";
 
 const socialLinks = [
     { label: "LinkedIn", href: "https://www.linkedin.com/in/sawaheedkhan/" },
@@ -11,6 +15,13 @@ const socialLinks = [
 const email = "awk.sowdagar@outlook.com";
 
 export default function SiteFooter() {
+    const pathname = usePathname();
+    const currentPath = normalizePath(pathname);
+    const nextLink = NAV_LINKS.find((link) => link.path === currentPath);
+    const nextPage = nextLink
+        ? NAV_LINKS[(NAV_LINKS.indexOf(nextLink) + 1) % NAV_LINKS.length]
+        : NAV_LINKS[1];
+
     return (
         <footer className={styles.siteFooter} id="footer">
             <FooterTextReveal />
@@ -75,14 +86,14 @@ export default function SiteFooter() {
                 <div className={`pageContainer ${styles.nextPageTop}`}>
                     <div>
                         <p className={styles.scrollPrompt}>
-                            KEEP SCROLLING
+                            CONTINUE EXPLORING
                             <br />
-                            TO LEARN MORE
+                            THE PORTFOLIO
                         </p>
-                        <p className={styles.pageLabel}>PAGE</p>
+                        <p className={styles.pageLabel}>{nextPage.label}</p>
                     </div>
-                    <a className={styles.nextPageLink} href="/pages/projects">
-                        <span>NEXT PAGE</span>
+                    <a className={styles.nextPageLink} href={nextPage.path}>
+                        <span>{nextPage.label}</span>
                         <span className={styles.nextPageRule} aria-hidden="true" />
                         <i className="ri-arrow-right-line" aria-hidden="true" />
                     </a>
