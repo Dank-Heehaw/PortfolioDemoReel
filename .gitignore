@@ -45,6 +45,7 @@ yarn-error.log*
 # local caches
 **/.cache/
 **/.turbo/
+.tmp-hero-preview/
 
 # typescript
 *.tsbuildinfo

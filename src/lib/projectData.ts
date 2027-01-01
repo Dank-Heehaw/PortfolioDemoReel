@@ -62,8 +62,15 @@ export const getProjects = cache(async function getProjects() {
   ];
 });
 
+const FEATURED_MAX = 10;
+
+export function evenFeaturedList<T>(projects: T[]) {
+  const capped = projects.slice(0, FEATURED_MAX);
+  return capped.slice(0, capped.length - (capped.length % 2));
+}
+
 function localFeaturedProjects() {
-  return PROJECT_INDEX.filter((project) => project.featured);
+  return evenFeaturedList(PROJECT_INDEX.filter((project) => project.featured));
 }
 
 export const getFeaturedProjects = cache(async function getFeaturedProjects() {

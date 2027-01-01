@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import { Suspense } from "react";
 import "remixicon/fonts/remixicon.css";
 import "./globals.scss";
 import SiteHeader from "../components/siteHeader/siteHeader";
@@ -26,16 +27,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Script id="portfolio-intro-state" strategy="beforeInteractive">
           {`try{if(sessionStorage.getItem("portfolio-intro")==="1"){document.documentElement.classList.add("intro-done")}else{document.documentElement.classList.add("intro-start")}}catch(e){}`}
         </Script>
-        <SiteCursor />
-        <SiteMotion>
-          <div className="sitePage" data-site-page>
-            <SiteHeader />
-            <PageTransition>
-              {children}
-              <SiteFooterGate />
-            </PageTransition>
-          </div>
-        </SiteMotion>
+        <Suspense fallback={null}>
+          <SiteCursor />
+        </Suspense>
+        <Suspense fallback={<main>{children}</main>}>
+          <SiteMotion>
+            <div className="sitePage" data-site-page>
+              <SiteHeader />
+              <PageTransition>
+                {children}
+                <SiteFooterGate />
+              </PageTransition>
+            </div>
+          </SiteMotion>
+        </Suspense>
       </body>
     </html>
   );
