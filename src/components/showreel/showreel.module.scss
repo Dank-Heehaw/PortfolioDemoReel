@@ -1,7 +1,7 @@
 .reel {
   position: relative;
   z-index: 1;
-  padding: clamp(4.5rem, 10vh, 7rem) 0 clamp(3rem, 8vh, 5rem);
+  min-height: 200svh;
   background: #ffffff;
   color: #111111;
 }
@@ -9,7 +9,7 @@
 .copy {
   min-width: 0;
   align-self: start;
-  margin-top: clamp(30px, 4vw, 50px);
+  padding-top: clamp(30px, 4vw, 50px);
 }
 
 .kicker {
@@ -53,6 +53,7 @@
 .layout {
   display: grid;
   width: min(calc(100% - var(--page-gutter) * 2), var(--page-max-width));
+  min-height: 200svh;
   grid-template-columns: minmax(0, 0.82fr) minmax(22rem, 1.18fr);
   gap: clamp(2rem, 5vw, 5rem);
   align-items: start;
@@ -61,9 +62,10 @@
 }
 
 .stage {
-  position: relative;
+  position: sticky;
+  top: 0;
   width: 100%;
-  min-height: 100svh;
+  height: 100svh;
   padding: clamp(30px, 4vw, 50px) 0;
 }
 
@@ -71,17 +73,10 @@
   position: absolute;
   top: clamp(30px, 4vw, 50px);
   right: 0;
-  width: min(58vw, 34rem);
-  height: min(34vw, 19.2rem);
   overflow: hidden;
   border-radius: 18px;
   background: #111111;
   box-shadow: 0 24px 60px rgba(17, 17, 17, 0.12);
-}
-
-.frameExpanded {
-  width: 100%;
-  height: min(86svh, 52rem);
 }
 
 .video {
@@ -94,12 +89,13 @@
 
 @media (max-width: 700px) {
   .layout {
+    min-height: 180svh;
     grid-template-columns: 1fr;
     gap: 2.5rem;
   }
 
   .stage {
-    min-height: 88svh;
+    height: 88svh;
   }
 
   .frame {
