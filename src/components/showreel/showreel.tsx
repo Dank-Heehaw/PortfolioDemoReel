@@ -113,48 +113,14 @@ export default function Showreel() {
         },
       });
 
-      const expand = gsap.timeline({
-        scrollTrigger: {
-          trigger: stage,
-          start: "top top",
-          end: "+=100%",
-          scrub: 0.65,
-          pin: stage,
-          anticipatePin: 1,
-          invalidateOnRefresh: true,
-        },
-      });
-
       ScrollTrigger.create({
         trigger: stage,
         start: "top top",
         end: "+=100%",
-        onUpdate: (trigger) => {
-          if (trigger.progress < 0.68) return;
-          const expanded = reelFrameSize(frame, true, layout);
-          gsap.set(frame, {
-            width: expanded.width,
-            height: expanded.height,
-            borderRadius: expanded.borderRadius,
-          });
-        },
+        pin: stage,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
       });
-
-      expand.fromTo(
-        frame,
-        {
-          width: () => reelFrameSize(frame, false, layout).width,
-          height: () => reelFrameSize(frame, false, layout).height,
-          borderRadius: () => reelFrameSize(frame, false, layout).borderRadius,
-        },
-        {
-          width: () => reelFrameSize(frame, true, layout).width,
-          height: () => reelFrameSize(frame, true, layout).height,
-          borderRadius: 18,
-          duration: 0.7,
-          ease: "none",
-        },
-      );
     }, section);
 
     return () => {
