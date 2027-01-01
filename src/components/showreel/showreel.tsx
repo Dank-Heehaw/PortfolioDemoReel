@@ -28,7 +28,7 @@ export default function Showreel() {
       height: Math.min(window.innerHeight * 0.34, 307),
     });
     const expandedSize = () => ({
-      width: Math.min(layout.clientWidth, 672),
+      width: layout.clientWidth,
       height: Math.min(window.innerHeight * 0.86, 704),
     });
     const sectionTop = section.offsetTop;
